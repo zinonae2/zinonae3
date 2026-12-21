@@ -17,7 +17,7 @@
     
     <style>
         /* =========================================
-           1. التنسيقات العامة ولوحة التحكم (Dashboard)
+1. التنسيقات العامة ولوحة التحكم (Dashboard)
            ========================================= */
         * {
             box-sizing: border-box;
@@ -277,7 +277,6 @@
             display: none !important; 
         }
 
-        /* ===== [تعديل الـ CSS المخصص لسطر واحد متناسب تلقائياً مع حجم الشاشة] ===== */
         .exam-details {
             display: flex;
             flex-direction: column;
@@ -303,7 +302,7 @@
         .exam-details .value {
             color: #ffffff; 
             font-weight: 500;
-            white-space: nowrap;            /* منع النزول لسطر جديد نهائياً */
+            white-space: nowrap;
             text-align: right;
         }
 
@@ -457,7 +456,7 @@
         .modal-input-group { display: none; }
         .modal-btn-container { display: none; }
 
-        /* ===== Notification Modal (New Style - IMG_2794.PNG) ===== */
+        /* ===== Notification Modal ===== */
         .notif-box {
             background: #2a2a2e; 
             border: 1px solid #3a3a3f;
@@ -592,7 +591,7 @@
 
 
         /* =========================================================
-           2. التنسيق المحفوظ لمنع تمدد الشاشة وضبط هيكل الاختبار
+2. التنسيق المحفوظ لمنع تمدد الشاشة وضبط هيكل الاختبار
            ========================================================= */
         :root {
             --bg: #1a1b1e;
@@ -640,11 +639,18 @@
             box-shadow: 0 0 30px rgba(0,0,0,0.6);
         }
 
+        /* تعديل شريط الوقت ليكون الوقت يسار والشاشة الخضراء أقصى اليمين */
         .timer-bar {
             background-color: #1f1e24;
             padding: 6px 14px;
             flex-shrink: 0;
             width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .timer-left-group {
             display: flex;
             align-items: center;
             gap: 12px;
@@ -677,6 +683,13 @@
             fill: none;
             stroke-linecap: round;
             stroke-linejoin: round;
+        }
+
+        .monitor-status-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
         }
 
         .header {
@@ -757,23 +770,22 @@
         .progress-bar { width: 0%; height: 100%; background: #22c55e; border-radius: 3px; transition: width 0.4s ease; }
         .progress-pct { font-size: 12px; color: var(--text-muted); min-width: 35px; text-align: right; }
 
-.section-badge {
-    display: inline-flex;
-    flex-direction: column; /* لترتيب النصوص في الأعلى والشريط في الأسفل */
-    align-items: stretch;
-    background: #41444d; 
-    border: 1.5px solid #3b82f6;
-    border-radius: 5px;
-    padding: 8px 12px;
-    margin-top: 6px;
-    min-width: 140px;
-    gap: 6px; /* مسافة فاصلة بين السطر العلوي وشريط التقدم */
-}
+        .section-badge {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: stretch;
+            background: #41444d; 
+            border: 1.5px solid #3b82f6;
+            border-radius: 5px;
+            padding: 8px 12px;
+            margin-top: 6px;
+            min-width: 140px;
+            gap: 6px;
+        }
 
         .section-title { font-size: 12.5px; font-weight: 600; color: var(--text-primary); }
         .section-pct { font-size: 12.5px; color: var(--text-primary); font-weight: 600; margin-left: 8px; }
 
-        /* [تحديث استراتيجي تلبية لطلبك] تعديل خصائص وتفاصيل خطوط الـ default section عند تشغيل وضع النهار المضيء */
         [data-theme="light"] .section-badge {
             background: #ffffff !important;
         }
@@ -811,52 +823,63 @@
             align-items: center;
         }
 
+        /* تعديل تنسيق أزرار الشريط الجانبي ليطابق الصورة المرفقة */
         .sidebar-q-btn {
             width: 35px;
             height: 32px;
-            background: #3b82f6; 
+            background: #798496; 
             border: none;
-            border-radius: 4px 0 0 4px;
+            border-radius: 5px;
             color: #ffffff;
             font-weight: 700;
-            font-size: 14px;
-            cursor: pointer;
+            font-size: 13.5px;
+            cursor: default;
             display: flex;
             align-items: center;
             justify-content: center;
             position: relative;
         }
 
-        .sidebar-q-btn.answered { background: #22c55e !important; color: #fff; }
-        .sidebar-q-btn.unanswered { background: #3b82f6; }
-        .sidebar-q-btn.flagged { background: #f59e0b !important; color: #fff !important; }
-        .sidebar-q-btn.skipped { background: #ef4444 !important; color: #fff !important; }
+        /* السؤال الحالي (أزرق واضح مع سهم) */
+        .sidebar-q-btn.current-q {
+            background: #005bb5 !important;
+            border-radius: 5px 0 0 5px;
+            opacity: 1 !important;
+            color: #ffffff !important;
+            cursor: default;
+        }
+
+        /* الأسئلة السابقة (أخضر مضبب/باهت) */
+        .sidebar-q-btn.past-q {
+            background: #73ad73 !important;
+            opacity: 0.72;
+            color: rgba(255, 255, 255, 0.85) !important;
+            cursor: not-allowed;
+        }
+
+        /* الأسئلة القادمة (رمادي مزرق) */
+        .sidebar-q-btn.future-q {
+            background: #798496 !important;
+            opacity: 0.85;
+            color: rgba(255, 255, 255, 0.8) !important;
+            cursor: not-allowed;
+        }
 
         .sidebar-arrow-indicator {
-    content: '';
-    position: absolute;
-    right: 0px;
-    top: 0;
-    width: 0;
-    height: 0;
-    border-top: 16px solid transparent;
-    border-bottom: 16px solid transparent;
-    border-left: 8px solid #3b82f6;
-    z-index: 10;
-    display: none;
-}
+            content: '';
+            position: absolute;
+            right: 0px;
+            top: 0;
+            width: 0;
+            height: 0;
+            border-top: 16px solid transparent;
+            border-bottom: 16px solid transparent;
+            border-left: 8px solid #005bb5;
+            z-index: 10;
+            display: none;
+        }
 
-.sidebar-q-container.active-q .sidebar-arrow-indicator { display: block; }
-
-/* سهم السؤال الحالي إذا كان عليه علم (برتقالي) */
-.sidebar-q-container.active-q .sidebar-q-btn.flagged + .sidebar-arrow-indicator { border-left-color: #f59e0b !important; }
-
-/* سهم السؤال الحالي إذا تم حلّه (أخضر) - السطر الجديد */
-.sidebar-q-container.active-q .sidebar-q-btn.answered + .sidebar-arrow-indicator { border-left-color: #22c55e !important; }
-
-/* سهم السؤال الحالي إذا تم تخطيه (أحمر) */
-.sidebar-q-container.active-q .sidebar-q-btn.skipped + .sidebar-arrow-indicator { border-left-color: #ef4444 !important; }
-        
+        .sidebar-q-container.active-q .sidebar-arrow-indicator { display: block; }
 
         .question-area {
             flex: 1;
@@ -943,7 +966,7 @@
             background: var(--footer-bg);
             padding: 12px 10px 32px; 
             display: flex;
-            justify-content: space-between; 
+            justify-content: flex-end; 
             align-items: center;
             flex-shrink: 0; 
             border-top: 1px solid var(--footer-border);
@@ -954,7 +977,7 @@
             border-radius: 6px; 
             padding: 10px 2px; 
             font-weight: 600; 
-            font-size: 12px; 
+            font-size: 13px; 
             cursor: pointer; 
             text-align: center; 
             white-space: nowrap; 
@@ -966,20 +989,17 @@
             justify-content: center;
         }
 
-        .btn-prev { background: transparent; border: 1.5px solid #2d3139; flex: 1.4; }
-        .btn-prev.active-btn { border-color: #ffffff; }
-        .btn-flag { background: transparent; border: 1.5px solid #ffffff; flex: 0.7; padding: 10px 1px; }
-        .btn-next { background: #3b82f6; border: none; flex: 1.2; }
+        .btn-prev { background: transparent; border: 1.5px solid #2d3139; flex: 1.4; display: none !important; }
+        .btn-flag { background: transparent; border: 1.5px solid #ffffff; flex: 0.7; padding: 10px 1px; display: none !important; }
+        .btn-next { background: #3b82f6; border: none; flex: 1; }
 
         @media (max-width: 400px) {
             .footer { padding: 10px 6px 32px; gap: 7px; }
-            .btn-footer { font-size: 10.5px; }
-            .btn-prev { flex: 1.5; }
-            .btn-flag { flex: 0.65; }
+            .btn-footer { font-size: 12px; }
         }
 
         /* =========================================
-           4. شاشة ملخص الإجابات المحفوظة (Summary Sheet Modal)
+4. شاشة ملخص الإجابات المحفوظة (Summary Sheet Modal)
            ========================================= */
         .summary-modal {
             position: absolute;
@@ -1014,10 +1034,11 @@
         .items-title-red { color: #ef4444; font-size: 15px; font-weight: 700; margin-bottom: 14px; }
         
         .summary-items-grid { display: flex; flex-wrap: wrap; gap: 10px; max-height: 320px; overflow-y: auto; padding-bottom: 10px; }
-        .summary-item-block { width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; color: #ffffff; border-radius: 3px; cursor: pointer; }
+        .summary-item-block { width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; color: #ffffff; border-radius: 3px; cursor: default; }
 
         .summary-item-block.status-answered { background: #82cc6c; } 
-        .summary-item-block.status-not-attempted { background: #3b82f6; }
+        .summary-item-block.status-not-attempted { background: #798496; }
+        .summary-item-block.status-current { background: #005bb5; }
         .summary-item-block.status-flagged { background: #f59e0b; }
         .summary-item-block.status-skipped { background: #ef4444; }
 
@@ -1026,7 +1047,7 @@
 
 
         /* =========================================
-           5. ستايل صفحة الرفع السحابي والمودالز المتبقية
+5. ستايل صفحة الرفع السحابي والمودالز المتبقية
            ========================================= */
         .upload-screen { display: flex; flex-direction: column; justify-content: space-between; height: 100vh; padding: 40px 24px; background-color: #1c1c1e; box-sizing: border-box; }
         .upload-header-layout { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; }
@@ -1134,7 +1155,6 @@
                     </div>
                 </div>
                 
-                <!-- تعديل هيكل الـ HTML للاختبار الحالي -->
                 <div class="exam-details collapsed">
                     <div class="exam-details-row course-row">
                         <span class="exam-details-label">Course</span> 
@@ -1240,7 +1260,7 @@
 <div id="exam-interface-container">
     <div class="quiz-container" id="quizApp">
         
-        <!-- شاشة ملخص الإجابات مدمجة بطبقة علوية مطلقة داخل نفس الأبعاد لمنع سقوط العناصر -->
+        <!-- شاشة ملخص الإجابات -->
         <div class="summary-modal" id="summaryScreen">
             <div class="summary-header">
                 <h3>Answer Sheet Summary</h3>
@@ -1284,12 +1304,24 @@
         </div>
 
         <div class="timer-bar">
-            <div class="timer" id="countdownTimerText">02:00:00</div>
-            <div class="timer-icon-btn">
-                <svg class="timer-icon-svg" viewBox="0 0 24 24">
-                    <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
-                    <path d="M3 3v5h5"></path>
-                    <path d="M12 7v5l4 2"></path>
+            <div class="timer-left-group">
+                <div class="timer" id="countdownTimerText">02:00:00</div>
+                <div class="timer-icon-btn">
+                    <svg class="timer-icon-svg" viewBox="0 0 24 24">
+                        <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+                        <path d="M3 3v5h5"></path>
+                        <path d="M12 7v5l4 2"></path>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- أيقونة الشاشة الخضراء أقصى اليمين -->
+            <div class="monitor-status-icon" title="Connected">
+                <svg width="26" height="22" viewBox="0 0 28 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="2" y="2" width="24" height="15" rx="3" stroke="#e2f1f8" stroke-width="2.2" fill="#0d1624"/>
+                    <rect x="5" y="5" width="18" height="9" rx="1.2" fill="#00a859"/>
+                    <path d="M14 17V21" stroke="#e2f1f8" stroke-width="2.2" stroke-linecap="round"/>
+                    <path d="M9 21H19" stroke="#e2f1f8" stroke-width="2.2" stroke-linecap="round"/>
                 </svg>
             </div>
         </div>
@@ -1322,16 +1354,15 @@
                     </div>
                     <span class="progress-pct" id="timePercentLabel">0%</span>
                 </div>
-<div class="section-badge">
-    <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%;">
-        <span class="section-title">Default Section</span>
-        <span class="section-pct" id="modePercentLabel">0%</span>
-    </div>
-    
-<div class="progress-track" style="height: 5px; background: rgba(0, 0, 0, 0.4); border-radius: 3px; overflow: hidden; width: 100%; margin-top: 2px; flex: none;">
-    <div class="progress-bar" id="modeProgressBarFill" style="width: 0%; height: 100%; background: #22c55e; transition: width 0.4s ease; border-radius: 3px;"></div>
-</div>
-</div>
+                <div class="section-badge">
+                    <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%;">
+                        <span class="section-title">Default Section</span>
+                        <span class="section-pct" id="modePercentLabel">0%</span>
+                    </div>
+                    <div class="progress-track" style="height: 5px; background: rgba(0, 0, 0, 0.4); border-radius: 3px; overflow: hidden; width: 100%; margin-top: 2px; flex: none;">
+                        <div class="progress-bar" id="modeProgressBarFill" style="width: 0%; height: 100%; background: #22c55e; transition: width 0.4s ease; border-radius: 3px;"></div>
+                    </div>
+                </div>
             </div>
         </div>
 
@@ -1481,7 +1512,6 @@
                     </div>
                 </div>
                 
-                <!-- تعديل هيكل الـ HTML للاختبارات المنتهية (Post-Exam) أيضاً -->
                 <div class="exam-details collapsed">
                     <div class="exam-details-row course-row">
                         <span class="exam-details-label">Course</span> 
@@ -1612,6 +1642,10 @@
 </div>
 
 <script>
+    // حدد وقت بداية الاختبار هنا (نظام 24 ساعة: 20 = 8 مساءً، 0 = 00 دقيقة)
+    const EXAM_START_HOUR = 20; 
+    const EXAM_START_MINUTE = 0;
+
     let capturedExamVerificationPassword = "";
     let examSystemInitialized = false;
     let dashboardTimerInterval;
@@ -1704,21 +1738,27 @@
     }
 
     function startDashboardTimer() {
-        let hours = 2, minutes = 0, seconds = 0;
+        const totalExamSeconds = 120 * 60;
         const display = document.getElementById('timer-display');
-        if(dashboardTimerInterval) clearInterval(dashboardTimerInterval);
+        if (dashboardTimerInterval) clearInterval(dashboardTimerInterval);
 
-        dashboardTimerInterval = setInterval(() => {
-            if (seconds > 0) seconds--;
-            else {
-                if (minutes > 0) { minutes--; seconds = 59; }
-                else {
-                    if (hours > 0) { hours--; minutes = 59; seconds = 59; }
-                    else clearInterval(dashboardTimerInterval);
-                }
-            }
-            display.textContent = `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
-        }, 1000);
+        function updateDashTimer() {
+            const now = new Date();
+            const examStart = new Date();
+            examStart.setHours(EXAM_START_HOUR, EXAM_START_MINUTE, 0, 0);
+
+            let elapsedSeconds = Math.floor((now - examStart) / 1000);
+            if (elapsedSeconds < 0) elapsedSeconds = 0;
+            let remainSeconds = Math.max(totalExamSeconds - elapsedSeconds, 0);
+
+            const hrs = Math.floor(remainSeconds / 3600).toString().padStart(2, '0');
+            const mins = Math.floor((remainSeconds % 3600) / 60).toString().padStart(2, '0');
+            const secs = (remainSeconds % 60).toString().padStart(2, '0');
+            display.textContent = `${hrs}:${mins}:${secs}`;
+        }
+
+        updateDashTimer();
+        dashboardTimerInterval = setInterval(updateDashTimer, 1000);
     }
 
     function openNotificationModal() {
@@ -1808,58 +1848,59 @@
     }
 
     const bank = [
-{q:"A community health nurse organizes a vaccination campaign for school children to prevent measles outbreaks. Which level of prevention is this?",a:["Primary prevention","Secondary prevention","Tertiary prevention","Rehabilitation"],marks:"0.4"},
-{q:"The windshield survey is most appropriate for assessing:",a:["Disease prevalence rates","Visible environmental and social conditions","Individual health histories","Hidden community power structures"],marks:"0.4"},
-{q:"A Pap smear test is categorized under which level of prevention?",a:["Primary","Secondary","Tertiary","Rehabilitation"],marks:"0.4"},
-{q:"During planning, the nurse includes community leaders, residents, health experts, and local officials in decision-making. What principle is demonstrated?",a:["Individual planning","Multisector collaboration","Institutional control","Acute care planning"],marks:"0.4"},
-{q:"A nurse compares local birth rates with national statistics to identify community health problems. Which activity is this?",a:["Implementation","Diagnostic reasoning","Data analysis","Program evaluation"],marks:"0.4"},
-{q:"Which standard of evaluation is concerned with whether an intervention respects cultural norms and ethics?",a:["Utility","Accuracy","Feasibility","Propriety"],marks:"0.4"},
-{q:"A core feature of community-level interventions that distinguishes them from individual-focused ones is:",a:["They require less resource allocation","They target biomedical treatment pathways","They are easier to evaluate quantitatively","They emphasize equity and reduction of disparities"],marks:"0.4"},
-{q:"After completing a smoking cessation program, a nurse measures whether participants reduced tobacco use and improved health outcomes. What type of evaluation is this?",a:["Process evaluation","Outcome evaluation","Prospective evaluation","Risk assessment"],marks:"0.4"},
-{q:"A community health nurse sets program objectives that are measurable, realistic, and time-specific. Which phase is being performed?",a:["Assessment","Planning","Diagnosis","Surveillance"],marks:"0.4"},
-{q:"A school nurse regularly brushes her teeth during breaks in the student restroom, allowing students to observe her oral hygiene practices. Which community health nursing role is the nurse demonstrating?",a:["Educator","Counselor","Role model","Advocate"],marks:"0.4"},
-{q:"A community health nurse plans an intervention focusing on improving access to clean water and sanitation in a rural village. This intervention most directly reflects which concept of health?",a:["Health as the absence of disease","Health as a personal lifestyle choice","Health as a resource for everyday life","Health as an individual responsibility only"],marks:"0.4"},
-{q:"A nurse assessing a neighborhood notes shared geographic boundaries, common concerns about safety, and frequent interaction among residents. Based on this assessment, the nurse is primarily describing a:",a:["Population","Family","Community","Target group"],marks:"0.4"},
-{q:"Which nursing action best demonstrates the population-oriented role of a community health nurse?",a:["Teaching insulin injection to a newly diagnosed diabetic patient","Referring a client to a specialist clinic","Identifying undiagnosed hypertension through community screening","Providing wound care during a home visit"],marks:"0.4"},
-{q:"A community health nurse works with religious leaders and school principals to promote vaccination acceptance. This role is best described as:",a:["Case manager","Coalition builder","Care provider","Referral resource"],marks:"0.4"},
-{q:"A nurse conducts a study to evaluate whether a smoking-cessation program reduced smoking rates among young adults. This activity best reflects the role of:",a:["Case finder","Researcher","Change agent","Leader"],marks:"0.4"},
-{q:"Which situation best demonstrates the advocate role of the community health nurse?",a:["Teaching parents about child nutrition","Speaking on behalf of disabled clients to obtain health services","Coordinating follow-up appointments","Conducting home visits"],marks:"0.4"},
-{q:"A community health nurse identifies individuals with undiagnosed tuberculosis during a community survey. This action best reflects the role of:",a:["Educator","Case finder","Counselor","Collaborator"],marks:"0.4"},
-{q:"A community health nurse notices an increase in childhood obesity in a local neighborhood. The nurse organizes meetings with parents, school staff, and community leaders to plan walking programs and healthy food campaigns led by residents themselves. Which nursing role is the nurse demonstrating?",a:["Researcher","Case manager","Community developer","Direct care provider"],marks:"0.4"},
-{q:"A nurse reviews a complex oncology patient’s treatment plan, compares alternative services, authorizes referrals based on clinical priority, and monitors healthcare expenditures to avoid unnecessary duplication of services. Which role is primarily demonstrated?",a:["Care coordinator","Case manager","Patient advocate","Discharge planner"],marks:"0.4"},
-{q:"Following discharge, a nurse arranges physiotherapy, schedules home nursing visits, communicates with family caregivers, and ensures providers share updated information to maintain continuity of care. What role is the nurse performing?",a:["Case manager","Researcher","Coordinator/Care manager","Health promoter"],marks:"0.4"},
-{q:"Failure to involve community members in planning programs may result in:",a:["Increased empowerment","Reduced program effectiveness","Improved collaboration","Better health outcomes"],marks:"0.4"},
-{q:"A nurse evaluating quality-of-life indicators should focus on:",a:["Disease incidence only","Economic growth only","Overall well-being and satisfaction","Mortality rates only"],marks:"0.4"},
-{q:"A rise in obesity rates in a community would be classified under:",a:["Mortality indicators","Nutritional status indicators","Environmental indicators","Health policy indicators"],marks:"0.4"},
-{q:"Promoting equitable access to community resources reflects which healthy community trait?",a:["Social control","Power concentration","Resource availability for all members","Population homogeneity"],marks:"0.4"},
-{q:"High rates of visits to primary health care centers for preventable diseases are an example of:",a:["Utilization indicators","Nutritional indicators","Socio-economic indicators","Health policy indicators"],marks:"0.4"},
-{q:"A nurse visits a household where grandparents, parents, and children live together and share decision-making. How should the nurse classify this family?",a:["Nuclear","Extended","Blended","Single-parent"],marks:"0.4"},
-{q:"A nurse draws a diagram showing family members across three generations with health history. Which tool is used?",a:["Care map","Genogram","Flow sheet","Risk profile"],marks:"0.4"},
-{q:"A teenage son smokes despite family education. The nurse identifies this as:",a:["Environmental risk","Behavioral risk","Age-related risk","Genetic risk"],marks:"0.4"},
-{q:"A widowed father raises two children alone. The nurse identifies this as:",a:["Blended family","Single-parent family","Extended family","Nuclear family"],marks:"0.4"},
-{q:"A nurse evaluates how family members interact with community health services and schools. Which tool provides the best visualization?",a:["Genogram","Ecomap","Timeline","Care pathway"],marks:"0.4"},
-{q:"A family history reveals multiple members with hypertension across generations. Which risk category applies?",a:["Behavioral","Biological","Environmental","Occupational"],marks:"0.4"},
-{q:"A nurse notes frequent unresolved conflict and poor listening among members. Which interpretation is most accurate?",a:["Healthy interaction","Communication deficit","Cultural strength","Economic stability"],marks:"0.4"},
-{q:"A family rarely spends time together due to work stress. Which healthy family characteristic is lacking?",a:["Leisure sharing","Religious practice","Economic function","Educational role"],marks:"0.4"},
-{q:"A nurse conducts focus group discussions with residents to explore their perceptions about local health services. What type of data is being collected?",a:["Quantitative data","Qualitative data","Secondary data","Statistical data"],marks:"0.4"},
-{q:"A nurse conducts blood pressure screening for adults at risk for hypertension in a primary health center. Which level of prevention is applied?",a:["Primary prevention","Secondary prevention","Tertiary prevention","Palliative care"],marks:"0.4"},
-{q:"A nurse planning a community program finds that only a few senior leaders control major decisions. What community factor in Community Dynamics is this?",a:["Citizen participation","Collaboration","Power and decision-making structure","Organizational leadership"],marks:"0.4"},
-{q:"The nurse spends time with a patient and family reviewing a dressing change procedure for the patient's wound. The patient's spouse demonstrates how to change the dressing. The nurse is acting in which professional role?",a:["Educator","Advocate","Caregiver","Case manager"],marks:"0.4"},
-{q:"A community health nurse conducts a windshield survey by driving through a neighborhood and observing housing and safety conditions. Which step of the nursing process is this?",a:["Planning","Implementation","Assessment","Evaluation"],marks:"0.4"},
-{q:"A nurse collects data on the number of new asthma cases and hospital admissions in a community. What type of data is this?",a:["Qualitative data","Quantitative data","Subjective data","Experimental data"],marks:"0.4"},
-{q:"Which example best illustrates interdisciplinary collaboration in community health nursing?",a:["Nurse independently plans health programs","Nurse works with physicians, social workers, and educators","Nurse focuses on individual, family care","Nurse provides hospital-based services"],marks:"0.4"},
-{q:"Which action best represents tertiary prevention for a person recovering from a stroke?",a:["Providing rehabilitation to improve daily functioning","Vaccinating healthy children against measles","Screening adults for high blood pressure","Teaching healthy teenagers about avoiding smoking"],marks:"0.4"},
-{q:"Which activity belongs to process evaluation of a community vaccination program?",a:["Measuring the reduction in measles cases after the program","Checking whether planned vaccination sessions were delivered on schedule","Assessing long-term changes in community mortality","Measuring improvements in overall quality of life"],marks:"0.4"},
-{q:"Which nursing action best promotes community empowerment?",a:["Making all program decisions without consulting residents","Restricting planning to hospital staff","Supporting residents to identify their needs and lead local health activities","Providing information only after the program has ended"],marks:"0.4"},
-{q:"Which evaluation standard focuses on whether a community intervention is practical and achievable with available resources?",a:["Utility","Accuracy","Propriety","Feasibility"],marks:"0.4"},
-{q:"A nurse calculates the number of new tuberculosis cases that developed in a community during one year. Which measure is being described?",a:["Incidence","Prevalence","Mortality","Quality of life"],marks:"0.4"},
-{q:"A nurse counts all existing cases of diabetes in a community at a specific point in time. Which measure is being described?",a:["Incidence","Prevalence","Mortality","Service utilization"],marks:"0.4"},
-{q:"A couple lives with children from their previous relationships. Which family structure best describes this household?",a:["Nuclear family","Extended family","Blended family","Single-parent family"],marks:"0.4"},
-{q:"During a family assessment, a nurse identifies unsafe drinking water and poor housing ventilation. Which family health risk category applies?",a:["Genetic risk","Behavioral risk","Biological risk","Environmental risk"],marks:"0.4"},
-{q:"A community health nurse performs wound care for a client during a home visit. Which role is primarily demonstrated?",a:["Caregiver","Researcher","Case finder","Role model"],marks:"0.4"},
-{q:"Which objective is the most measurable and time-specific for a community vaccination program?",a:["Improve the health of school children soon","Teach families about vaccination whenever possible","Make the community healthier","By the end of 3 months, vaccinate 90% of eligible school children"],marks:"0.4"},
-]
-    while(bank.length < 40) {
+        {q:"A community health nurse organizes a vaccination campaign for school children to prevent measles outbreaks. Which level of prevention is this?",a:["Primary prevention","Secondary prevention","Tertiary prevention","Rehabilitation"],marks:"0.4"},
+        {q:"The windshield survey is most appropriate for assessing:",a:["Disease prevalence rates","Visible environmental and social conditions","Individual health histories","Hidden community power structures"],marks:"0.4"},
+        {q:"A Pap smear test is categorized under which level of prevention?",a:["Primary","Secondary","Tertiary","Rehabilitation"],marks:"0.4"},
+        {q:"During planning, the nurse includes community leaders, residents, health experts, and local officials in decision-making. What principle is demonstrated?",a:["Individual planning","Multisector collaboration","Institutional control","Acute care planning"],marks:"0.4"},
+        {q:"A nurse compares local birth rates with national statistics to identify community health problems. Which activity is this?",a:["Implementation","Diagnostic reasoning","Data analysis","Program evaluation"],marks:"0.4"},
+        {q:"Which standard of evaluation is concerned with whether an intervention respects cultural norms and ethics?",a:["Utility","Accuracy","Feasibility","Propriety"],marks:"0.4"},
+        {q:"A core feature of community-level interventions that distinguishes them from individual-focused ones is:",a:["They require less resource allocation","They target biomedical treatment pathways","They are easier to evaluate quantitatively","They emphasize equity and reduction of disparities"],marks:"0.4"},
+        {q:"After completing a smoking cessation program, a nurse measures whether participants reduced tobacco use and improved health outcomes. What type of evaluation is this?",a:["Process evaluation","Outcome evaluation","Prospective evaluation","Risk assessment"],marks:"0.4"},
+        {q:"A community health nurse sets program objectives that are measurable, realistic, and time-specific. Which phase is being performed?",a:["Assessment","Planning","Diagnosis","Surveillance"],marks:"0.4"},
+        {q:"A school nurse regularly brushes her teeth during breaks in the student restroom, allowing students to observe her oral hygiene practices. Which community health nursing role is the nurse demonstrating?",a:["Educator","Counselor","Role model","Advocate"],marks:"0.4"},
+        {q:"A community health nurse plans an intervention focusing on improving access to clean water and sanitation in a rural village. This intervention most directly reflects which concept of health?",a:["Health as the absence of disease","Health as a personal lifestyle choice","Health as a resource for everyday life","Health as an individual responsibility only"],marks:"0.4"},
+        {q:"A nurse assessing a neighborhood notes shared geographic boundaries, common concerns about safety, and frequent interaction among residents. Based on this assessment, the nurse is primarily describing a:",a:["Population","Family","Community","Target group"],marks:"0.4"},
+        {q:"Which nursing action best demonstrates the population-oriented role of a community health nurse?",a:["Teaching insulin injection to a newly diagnosed diabetic patient","Referring a client to a specialist clinic","Identifying undiagnosed hypertension through community screening","Providing wound care during a home visit"],marks:"0.4"},
+        {q:"A community health nurse works with religious leaders and school principals to promote vaccination acceptance. This role is best described as:",a:["Case manager","Coalition builder","Care provider","Referral resource"],marks:"0.4"},
+        {q:"A nurse conducts a study to evaluate whether a smoking-cessation program reduced smoking rates among young adults. This activity best reflects the role of:",a:["Case finder","Researcher","Change agent","Leader"],marks:"0.4"},
+        {q:"Which situation best demonstrates the advocate role of the community health nurse?",a:["Teaching parents about child nutrition","Speaking on behalf of disabled clients to obtain health services","Coordinating follow-up appointments","Conducting home visits"],marks:"0.4"},
+        {q:"A community health nurse identifies individuals with undiagnosed tuberculosis during a community survey. This action best reflects the role of:",a:["Educator","Case finder","Counselor","Collaborator"],marks:"0.4"},
+        {q:"A community health nurse notices an increase in childhood obesity in a local neighborhood. The nurse organizes meetings with parents, school staff, and community leaders to plan walking programs and healthy food campaigns led by residents themselves. Which nursing role is the nurse demonstrating?",a:["Researcher","Case manager","Community developer","Direct care provider"],marks:"0.4"},
+        {q:"A nurse reviews a complex oncology patient’s treatment plan, compares alternative services, authorizes referrals based on clinical priority, and monitors healthcare expenditures to avoid unnecessary duplication of services. Which role is primarily demonstrated?",a:["Care coordinator","Case manager","Patient advocate","Discharge planner"],marks:"0.4"},
+        {q:"Following discharge, a nurse arranges physiotherapy, schedules home nursing visits, communicates with family caregivers, and ensures providers share updated information to maintain continuity of care. What role is the nurse performing?",a:["Case manager","Researcher","Coordinator/Care manager","Health promoter"],marks:"0.4"},
+        {q:"Failure to involve community members in planning programs may result in:",a:["Increased empowerment","Reduced program effectiveness","Improved collaboration","Better health outcomes"],marks:"0.4"},
+        {q:"A nurse evaluating quality-of-life indicators should focus on:",a:["Disease incidence only","Economic growth only","Overall well-being and satisfaction","Mortality rates only"],marks:"0.4"},
+        {q:"A rise in obesity rates in a community would be classified under:",a:["Mortality indicators","Nutritional status indicators","Environmental indicators","Health policy indicators"],marks:"0.4"},
+        {q:"Promoting equitable access to community resources reflects which healthy community trait?",a:["Social control","Power concentration","Resource availability for all members","Population homogeneity"],marks:"0.4"},
+        {q:"High rates of visits to primary health care centers for preventable diseases are an example of:",a:["Utilization indicators","Nutritional indicators","Socio-economic indicators","Health policy indicators"],marks:"0.4"},
+        {q:"A nurse visits a household where grandparents, parents, and children live together and share decision-making. How should the nurse classify this family?",a:["Nuclear","Extended","Blended","Single-parent"],marks:"0.4"},
+        {q:"A nurse draws a diagram showing family members across three generations with health history. Which tool is used?",a:["Care map","Genogram","Flow sheet","Risk profile"],marks:"0.4"},
+        {q:"A teenage son smokes despite family education. The nurse identifies this as:",a:["Environmental risk","Behavioral risk","Age-related risk","Genetic risk"],marks:"0.4"},
+        {q:"A widowed father raises two children alone. The nurse identifies this as:",a:["Blended family","Single-parent family","Extended family","Nuclear family"],marks:"0.4"},
+        {q:"A nurse evaluates how family members interact with community health services and schools. Which tool provides the best visualization?",a:["Genogram","Ecomap","Timeline","Care pathway"],marks:"0.4"},
+        {q:"A family history reveals multiple members with hypertension across generations. Which risk category applies?",a:["Behavioral","Biological","Environmental","Occupational"],marks:"0.4"},
+        {q:"A nurse notes frequent unresolved conflict and poor listening among members. Which interpretation is most accurate?",a:["Healthy interaction","Communication deficit","Cultural strength","Economic stability"],marks:"0.4"},
+        {q:"A family rarely spends time together due to work stress. Which healthy family characteristic is lacking?",a:["Leisure sharing","Religious practice","Economic function","Educational role"],marks:"0.4"},
+        {q:"A nurse conducts focus group discussions with residents to explore their perceptions about local health services. What type of data is being collected?",a:["Quantitative data","Qualitative data","Secondary data","Statistical data"],marks:"0.4"},
+        {q:"A nurse conducts blood pressure screening for adults at risk for hypertension in a primary health center. Which level of prevention is applied?",a:["Primary prevention","Secondary prevention","Tertiary prevention","Palliative care"],marks:"0.4"},
+        {q:"A nurse planning a community program finds that only a few senior leaders control major decisions. What community factor in Community Dynamics is this?",a:["Citizen participation","Collaboration","Power and decision-making structure","Organizational leadership"],marks:"0.4"},
+        {q:"The nurse spends time with a patient and family reviewing a dressing change procedure for the patient's wound. The patient's spouse demonstrates how to change the dressing. The nurse is acting in which professional role?",a:["Educator","Advocate","Caregiver","Case manager"],marks:"0.4"},
+        {q:"A community health nurse conducts a windshield survey by driving through a neighborhood and observing housing and safety conditions. Which step of the nursing process is this?",a:["Planning","Implementation","Assessment","Evaluation"],marks:"0.4"},
+        {q:"A nurse collects data on the number of new asthma cases and hospital admissions in a community. What type of data is this?",a:["Qualitative data","Quantitative data","Subjective data","Experimental data"],marks:"0.4"},
+        {q:"Which example best illustrates interdisciplinary collaboration in community health nursing?",a:["Nurse independently plans health programs","Nurse works with physicians, social workers, and educators","Nurse focuses on individual, family care","Nurse provides hospital-based services"],marks:"0.4"},
+        {q:"Which action best represents tertiary prevention for a person recovering from a stroke?",a:["Providing rehabilitation to improve daily functioning","Vaccinating healthy children against measles","Screening adults for high blood pressure","Teaching healthy teenagers about avoiding smoking"],marks:"0.4"},
+        {q:"Which activity belongs to process evaluation of a community vaccination program?",a:["Measuring the reduction in measles cases after the program","Checking whether planned vaccination sessions were delivered on schedule","Assessing long-term changes in community mortality","Measuring improvements in overall quality of life"],marks:"0.4"},
+        {q:"Which nursing action best promotes community empowerment?",a:["Making all program decisions without consulting residents","Restricting planning to hospital staff","Supporting residents to identify their needs and lead local health activities","Providing information only after the program has ended"],marks:"0.4"},
+        {q:"Which evaluation standard focuses on whether a community intervention is practical and achievable with available resources?",a:["Utility","Accuracy","Propriety","Feasibility"],marks:"0.4"},
+        {q:"A nurse calculates the number of new tuberculosis cases that developed in a community during one year. Which measure is being described?",a:["Incidence","Prevalence","Mortality","Quality of life"],marks:"0.4"},
+        {q:"A nurse counts all existing cases of diabetes in a community at a specific point in time. Which measure is being described?",a:["Incidence","Prevalence","Mortality","Service utilization"],marks:"0.4"},
+        {q:"A couple lives with children from their previous relationships. Which family structure best describes this household?",a:["Nuclear family","Extended family","Blended family","Single-parent family"],marks:"0.4"},
+        {q:"During a family assessment, a nurse identifies unsafe drinking water and poor housing ventilation. Which family health risk category applies?",a:["Genetic risk","Behavioral risk","Biological risk","Environmental risk"],marks:"0.4"},
+        {q:"A community health nurse performs wound care for a client during a home visit. Which role is primarily demonstrated?",a:["Caregiver","Researcher","Case finder","Role model"],marks:"0.4"},
+        {q:"Which objective is the most measurable and time-specific for a community vaccination program?",a:["Improve the health of school children soon","Teach families about vaccination whenever possible","Make the community healthier","By the end of 3 months, vaccinate 90% of eligible school children"],marks:"0.4"}
+    ];
+
+    while (bank.length < 40) {
         bank.push({
             q: `Pharmacology & Core Clinical Nursing Practice Question depth block ${bank.length + 1}: Which nursing assessment has immediate priority?`,
             a: ["Assess airway patency and respiratory rate", "Review secondary diagnostic data", "Check institutional protocol logs", "Consult with pharmacy representatives"],
@@ -1893,13 +1934,12 @@
 
         const currentMinutesUsed = Math.floor(examTimeUsedSeconds / 60);
         document.getElementById("timeMinutesLabel").textContent = `Time ${currentMinutesUsed} / ${examTimeTotalMinutes} (mins)`;
-const timePercent = Math.round((currentMinutesUsed / examTimeTotalMinutes) * 100);
-document.getElementById("timePercentLabel").textContent = `${timePercent}%`;
-document.getElementById("timeProgressBarFill").style.width = `${timePercent}%`;
+        const timePercent = Math.round((currentMinutesUsed / examTimeTotalMinutes) * 100);
+        document.getElementById("timePercentLabel").textContent = `${timePercent}%`;
+        document.getElementById("timeProgressBarFill").style.width = `${timePercent}%`;
 
-// التعديل: تحديث النسبة النصية وشريط تقدم الـ Default Section معاً
-document.getElementById("modePercentLabel").textContent = `${itemsPercent}%`;
-document.getElementById("modeProgressBarFill").style.width = `${itemsPercent}%`;
+        document.getElementById("modePercentLabel").textContent = `${itemsPercent}%`;
+        document.getElementById("modeProgressBarFill").style.width = `${itemsPercent}%`;
     }
 
     function drawSidebarNavigation() {
@@ -1910,30 +1950,22 @@ document.getElementById("modeProgressBarFill").style.width = `${itemsPercent}%`;
             const wrapper = document.createElement("div");
             wrapper.className = "sidebar-q-container";
             
-            if (i === currentExamIndex) {
-                wrapper.classList.add("active-q");
-            }
-
             const btn = document.createElement("button");
             btn.type = "button";
             btn.textContent = q.id;
-
-            if (q.flagged) {
-                btn.className = "sidebar-q-btn flagged";
-            } else if (q.skipped) {
-                btn.className = "sidebar-q-btn skipped";
-            } else if (q.answer !== null) {
-                btn.className = "sidebar-q-btn answered";
-            } else {
-                btn.className = "sidebar-q-btn unanswered";
-            }
+            btn.className = "sidebar-q-btn";
 
             if (i === currentExamIndex) {
-                btn.classList.add("current");
+                wrapper.classList.add("active-q");
+                btn.classList.add("current-q");
+            } else if (i < currentExamIndex) {
+                btn.classList.add("past-q");
+                btn.disabled = true; // منع الرجوع للسؤال السابق
+            } else {
+                btn.classList.add("future-q");
+                btn.disabled = true; // منع القفز لأسئلة قادمة
             }
 
-            btn.onclick = () => { currentExamIndex = i; displayCurrentQuestion(); };
-            
             const arrow = document.createElement("div");
             arrow.className = "sidebar-arrow-indicator";
 
@@ -1965,7 +1997,7 @@ document.getElementById("modeProgressBarFill").style.width = `${itemsPercent}%`;
             
             radioInput.onchange = () => {
                 q.answer = i;
-                q.skipped = false; // Reset skipped if answered
+                q.skipped = false;
                 document.querySelectorAll('.exam-option-item').forEach(el => {
                     el.classList.remove('selected');
                 });
@@ -1985,7 +2017,7 @@ document.getElementById("modeProgressBarFill").style.width = `${itemsPercent}%`;
             } else {
                 labelCard.style.backgroundColor = "#2c2f38"; 
                 labelCard.style.borderColor = "#3a3d48";
-                textSpan.style.color = "var(--text-white)"; 
+                textSpan.style.color = "var(--text-primary)"; 
             }
 
             labelCard.appendChild(radioInput);
@@ -1993,14 +2025,6 @@ document.getElementById("modeProgressBarFill").style.width = `${itemsPercent}%`;
             optionsForm.appendChild(labelCard);
         });
 
-        const prevBtn = document.getElementById("examPrevBtn");
-        if (currentExamIndex === 0) {
-            prevBtn.style.visibility = "hidden";
-        } else {
-            prevBtn.style.visibility = "visible";
-            prevBtn.classList.add("active-btn");
-        }
-        
         const nextBtn = document.getElementById("examNextBtn");
         if (currentExamIndex === examQuestions.length - 1) {
             nextBtn.textContent = "End Exam";
@@ -2008,28 +2032,6 @@ document.getElementById("modeProgressBarFill").style.width = `${itemsPercent}%`;
         } else {
             nextBtn.textContent = "Next";
             nextBtn.style.backgroundColor = "#3b82f6";
-        }
-
-        const flagBtn = document.getElementById("examFlagBtn");
-        if (q.flagged) {
-            flagBtn.style.borderColor = "#ffffff";
-            flagBtn.style.color = "#ffffff";
-            flagBtn.textContent = "Unflag";
-        } else {
-            flagBtn.style.borderColor = "#ffffff";
-            flagBtn.style.color = "#ffffff";
-            flagBtn.textContent = "Flag";
-        }
-
-        const skipBtn = document.getElementById("examSkipBtn");
-        if (q.skipped) {
-            skipBtn.style.borderColor = "#ffffff";
-            skipBtn.style.color = "#ffffff";
-            skipBtn.textContent = "Unskip";
-        } else {
-            skipBtn.style.borderColor = "#ffffff";
-            skipBtn.style.color = "#ffffff";
-            skipBtn.textContent = "Skip";
         }
 
         drawSidebarNavigation();
@@ -2044,21 +2046,16 @@ document.getElementById("modeProgressBarFill").style.width = `${itemsPercent}%`;
             itemBlock.className = "summary-item-block";
             itemBlock.innerText = q.id;
 
-            if (q.flagged) {
-                itemBlock.classList.add("status-flagged"); 
-            } else if (q.skipped) {
-                itemBlock.classList.add("status-skipped"); 
-            } else if (q.answer !== null) {
+            if (idx === currentExamIndex) {
+                itemBlock.classList.add("status-current");
+            } else if (idx < currentExamIndex) {
                 itemBlock.classList.add("status-answered"); 
             } else {
                 itemBlock.classList.add("status-not-attempted"); 
             }
 
-            itemBlock.onclick = () => {
-                currentExamIndex = idx;
-                closeSummary();
-                displayCurrentQuestion();
-            };
+            // تم تعطيل الضغط للرجوع للسؤال السابق أو القفز
+            itemBlock.style.cursor = "default";
 
             gridContainer.appendChild(itemBlock);
         });
@@ -2089,17 +2086,13 @@ document.getElementById("modeProgressBarFill").style.width = `${itemsPercent}%`;
         
         if (toggleCheckbox.checked) {
             app.removeAttribute("data-theme");
-            // أيقونة القمر لوضع الليل
             themeIcon.innerHTML = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>`;
         } else {
             app.setAttribute("data-theme", "light");
-            // أيقونة الشمس لوضع النهار
             themeIcon.innerHTML = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>`;
         }
         displayCurrentQuestion();
     }
-
-    document.getElementById("examPrevBtn").onclick = () => { if (currentExamIndex > 0) { currentExamIndex--; displayCurrentQuestion(); } };
 
     document.getElementById("examNextBtn").onclick = () => {
         if (currentExamIndex < examQuestions.length - 1) {
@@ -2126,58 +2119,39 @@ document.getElementById("modeProgressBarFill").style.width = `${itemsPercent}%`;
         document.getElementById('confirm-modal-overlay').classList.add('hidden');
     }
 
-    document.getElementById("examFlagBtn").onclick = () => {
-        const q = examQuestions[currentExamIndex];
-        q.flagged = !q.flagged;
-        
-        // Notification logic
-        if (q.flagged) {
-            document.getElementById('notif-custom-title').textContent = 'Notification';
-            document.getElementById('notif-custom-text').textContent = 'Question marked for review!';
-            document.getElementById('notif-modal-overlay').classList.remove('hidden');
-        } else {
-            document.getElementById('notif-custom-title').textContent = 'Notification';
-            document.getElementById('notif-custom-text').textContent = 'Question un-marked!';
-            document.getElementById('notif-modal-overlay').classList.remove('hidden');
-        }
-        
-        displayCurrentQuestion();
-    };
-
-    document.getElementById("examSkipBtn").onclick = () => {
-        const q = examQuestions[currentExamIndex];
-        
-        // If question is answered, show notification instead of skipping
-        if (q.answer !== null) {
-            document.getElementById('notif-custom-title').textContent = 'Notification';
-            document.getElementById('notif-custom-text').textContent = 'You can not skip attempted question.';
-            document.getElementById('notif-modal-overlay').classList.remove('hidden');
-            return;
-        }
-
-        q.skipped = !q.skipped;
-        displayCurrentQuestion();
-    };
-
     document.getElementById("increaseTextSizeBtn").onclick = () => { if (textScaleValue < 1.4) { textScaleValue += 0.1; applyTextScaleProperty(); } };
     document.getElementById("decreaseTextSizeBtn").onclick = () => { if (textScaleValue > 0.85) { textScaleValue -= 0.1; applyTextScaleProperty(); } };
     function applyTextScaleProperty() { document.documentElement.style.setProperty('--qscale', textScaleValue); }
 
     function initExamSystem() {
-        if(examSystemInitialized) return;
+        if (examSystemInitialized) return;
         examSystemInitialized = true;
 
-        let remainSeconds = 120 * 60; 
-        setInterval(() => {
-            if (remainSeconds > 0) { remainSeconds--; examTimeUsedSeconds++; }
+        const totalExamSeconds = examTimeTotalMinutes * 60;
+
+        function updateRealTimeTimer() {
+            const now = new Date();
+            const examStart = new Date();
+            examStart.setHours(EXAM_START_HOUR, EXAM_START_MINUTE, 0, 0);
+
+            let elapsedSeconds = Math.floor((now - examStart) / 1000);
+            if (elapsedSeconds < 0) elapsedSeconds = 0;
+
+            examTimeUsedSeconds = Math.min(elapsedSeconds, totalExamSeconds);
+            let remainSeconds = Math.max(totalExamSeconds - elapsedSeconds, 0);
+
             const hrs = Math.floor(remainSeconds / 3600).toString().padStart(2, '0');
             const mins = Math.floor((remainSeconds % 3600) / 60).toString().padStart(2, '0');
             const secs = (remainSeconds % 60).toString().padStart(2, '0');
             document.getElementById("countdownTimerText").textContent = `${hrs}:${mins}:${secs}`;
             syncExamOverviewMetrics();
-        }, 1000);
+        }
 
-        syncExamOverviewMetrics(); displayCurrentQuestion(); applyTextScaleProperty();
+        updateRealTimeTimer();
+        setInterval(updateRealTimeTimer, 1000);
+
+        displayCurrentQuestion();
+        applyTextScaleProperty();
     }
 
     function startUploadSimulation() {
