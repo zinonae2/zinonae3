@@ -991,7 +991,13 @@
 
         .btn-prev { background: transparent; border: 1.5px solid #2d3139; flex: 1.4; display: none !important; }
         .btn-flag { background: transparent; border: 1.5px solid #ffffff; flex: 0.7; padding: 10px 1px; display: none !important; }
-        .btn-next { background: #3b82f6; border: none; flex: 1; }
+        .btn-next { 
+            background: #3b82f6; 
+            border: none; 
+            flex: none; 
+            width: 30%; 
+            min-width: 90px;
+        }
 
         @media (max-width: 400px) {
             .footer { padding: 10px 6px 32px; gap: 7px; }
@@ -1146,10 +1152,10 @@
         <div id="exams-container">
             <div class="exam-card" onclick="toggleExamCard(this)">
                 <div class="exam-header">
-                    <div class="exam-title">NUR418 Midterm Exam</div>
+                    <div class="exam-title">Final NUR 419</div>
                     <div class="exam-date">
                         <div>
-                            <span style="color: #ffffff;">14 Oct 2026</span><br>03:00 PM
+                            <span style="color: #ffffff;">22 Dec 2026</span><br>10:30 AM
                         </div>
                         <span class="arrow-toggle">▼</span>
                     </div>
@@ -1158,7 +1164,7 @@
                 <div class="exam-details collapsed">
                     <div class="exam-details-row course-row">
                         <span class="exam-details-label">Course</span> 
-                        <span class="value">Community Health Nursing</span>
+                        <span class="value">Gerontological Nursing</span>
                     </div>
                     <div class="exam-details-row">
                         <span class="exam-details-label">Duration</span> 
@@ -1189,7 +1195,7 @@
     <div id="exam-start-page">
         <div class="page-header">
             <span class="back-arrow" onclick="goBackToDashboard()">&#8592;</span>
-            <span style="font-weight: bold; color: white;">NUR418 Midterm Exam</span>
+            <span style="font-weight: bold; color: white;">Final NUR 419</span>
         </div>
         <div class="detail-list">
             <div class="detail-item">
@@ -1198,7 +1204,7 @@
                 </div>
                 <div class="detail-info-box">
                     <span class="dt-label">Course</span>
-                    <span class="dt-value">Community Health Nursing</span>
+                    <span class="dt-value">Gerontological Nursing</span>
                 </div>
             </div>
 
@@ -1335,7 +1341,7 @@
                 <div class="header-buttons">
                     <div id="hiddenSecretPasswordDisplay"></div>
                     <button type="button" class="btn-outline" id="examToolsTabBtn" onclick="toggleExamTabState('Tools')">Tools</button>
-                    <button type="button" class="btn-outline" id="examSummaryTabBtn" onclick="showSummary()">Summary</button>
+                    <button type="button" class="btn-outline" id="examSummaryTabBtn" onclick="showSummary()" style="display: none;">Summary</button>
                 </div>
             </div>
 
@@ -1503,10 +1509,10 @@
         <div id="post-exams-container">
             <div class="exam-card" onclick="toggleExamCard(this)">
                 <div class="exam-header">
-                    <div class="exam-title">NUR418 Midterm Exam</div>
+                    <div class="exam-title">Final NUR 419</div>
                     <div class="exam-date">
                         <div>
-                            <span style="color: #ffffff;">14 Oct 2026</span><br>03:00 PM
+                            <span style="color: #ffffff;">22 Dec 2026</span><br>10:30 AM
                         </div>
                         <span class="arrow-toggle">▼</span>
                     </div>
@@ -1515,7 +1521,7 @@
                 <div class="exam-details collapsed">
                     <div class="exam-details-row course-row">
                         <span class="exam-details-label">Course</span> 
-                        <span class="value">Community Health Nursing</span>
+                        <span class="value">Gerontological Nursing</span>
                     </div>
                     <div class="exam-details-row">
                         <span class="exam-details-label">Duration</span> 
