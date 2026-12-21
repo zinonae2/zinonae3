@@ -457,30 +457,47 @@
         .modal-btn-container { display: none; }
 
         /* ===== Notification Modal ===== */
+        .notif-box,
+        .notif-box * {
+            font-family: "Avenir Next", "Poppins", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
         .notif-box {
-            background: #2a2a2e; 
-            border: 1px solid #3a3a3f;
-            border-radius: 8px; 
-            width: 100%; max-width: 340px;
-            padding: 48px 20px 20px;
+            background: #272729; 
+            border: 1px solid #8a8a8e;
+            border-radius: 5px; 
+            width: 100%; max-width: 360px;
+            padding: 50px 16px 14px;
             text-align: center; position: relative;
-            box-shadow: 0 12px 40px rgba(0,0,0,0.6);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.65);
         }
 
         .notif-badge {
-            position: absolute; top: -32px; left: 50%; transform: translateX(-50%);
-            width: 64px; height: 64px; background: #2a65bf; 
-            border-radius: 50%; border: 3px solid #ffffff; outline: 1.5px solid #2a2a2e;
+            position: absolute; top: -36px; left: 50%; transform: translateX(-50%);
+            width: 72px; height: 72px; background: #3864b8; 
+            border-radius: 50%; border: 3px solid #ffffff; outline: 1px solid #272729;
             display: flex; justify-content: center; align-items: center;
-            font-size: 30px; font-weight: bold; color: white;
+            font-size: 32px; font-weight: 600; color: #ffffff;
             z-index: 10;
         }
 
-        .notif-title { font-size: 19px; font-weight: bold; color: #ffffff; margin-bottom: 18px; }
-        .notif-text { font-size: 16px; color: #ffffff; line-height: 1.6; margin-bottom: 25px; font-weight: 500; }
+        .notif-title {
+            font-size: 18px;
+            font-weight: 500;
+            color: #f5f5f5;
+            margin-bottom: 20px;
+            letter-spacing: 0.2px;
+        }
+        .notif-text {
+            font-size: 16.5px;
+            color: #f2f2f2;
+            line-height: 1.85;
+            margin-bottom: 22px;
+            font-weight: 400;
+        }
         .notif-ok-btn { 
-            width: 100%; padding: 13px; background: #2a65bf; color: white; 
-            border: none; border-radius: 10px; font-size: 17px; font-weight: bold; cursor: pointer; 
+            width: 100%; padding: 12px; background: #3b69c4; color: #ffffff; 
+            border: none; border-radius: 3px; font-size: 16px; font-weight: 500; cursor: pointer; 
         }
 
         /* ===== Bottom Sheets ===== */
@@ -765,7 +782,7 @@
 
         .progress-section { margin-top: 10px; }
         .progress-row { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
-        .progress-label { font-size: 12px; color: var(--text-muted); min-width: 110px; }
+        .progress-label { font-size: 12px; font-weight: 700; color: var(--text-muted); min-width: 110px; }
         .progress-track { flex: 1; height: 6px; background: var(--progress-track); border-radius: 3px; overflow: hidden; }
         .progress-bar { width: 0%; height: 100%; background: #22c55e; border-radius: 3px; transition: width 0.4s ease; }
         .progress-pct { font-size: 12px; color: var(--text-muted); min-width: 35px; text-align: right; }
@@ -890,12 +907,46 @@
         }
 
         .meta-bar {
-            padding: 12px 14px 8px;
+            padding: 24px 14px 8px;
             background: var(--bg);
             flex-shrink: 0;
+            position: relative;
         }
 
-        .meta-info { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+        .header-collapse-tab {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 38px;
+            height: 18px;
+            background: var(--header-bg);
+            border: none;
+            border-radius: 0 0 6px 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+            cursor: default;
+            z-index: 5;
+        }
+
+        .header-collapse-tab svg {
+            width: 12px;
+            height: 8px;
+            fill: #e5e7eb;
+            display: block;
+        }
+
+        .meta-info {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+        .meta-info span:first-child { text-align: left; }
+        .meta-info span:nth-child(2) { text-align: center; }
+        .meta-info span:last-child { text-align: right; }
         .meta-info span { color: #3b82f6; font-weight: 700; font-size: 14px; }
         .meta-divider { height: 1px; background: var(--option-border); margin-bottom: 10px; }
         .controls-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
@@ -1377,6 +1428,11 @@
 
             <div class="question-area">
                 <div class="meta-bar">
+                    <div class="header-collapse-tab" aria-hidden="true">
+                        <svg viewBox="0 0 12 8" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M6 1L10.8 7H1.2L6 1Z"/>
+                        </svg>
+                    </div>
                     <div class="meta-info">
                         <span id="currentQuestionIdLabel">Q.1</span>
                         <span id="currentQuestionTypeLabel">Multi Choice</span>
@@ -1648,9 +1704,16 @@
 </div>
 
 <script>
-    // حدد وقت بداية الاختبار هنا (نظام 24 ساعة: 20 = 8 مساءً، 0 = 00 دقيقة)
+    // حدد تاريخ ووقت بداية الاختبار هنا (نظام 24 ساعة: 10 = 10 صباحاً، 30 = 30 دقيقة)
+    const EXAM_START_YEAR = 2026;
+    const EXAM_START_MONTH = 12; // الشهر (1-12)
+    const EXAM_START_DAY = 22;
     const EXAM_START_HOUR = 10; 
     const EXAM_START_MINUTE = 30;
+
+    function getExamStartDate() {
+        return new Date(EXAM_START_YEAR, EXAM_START_MONTH - 1, EXAM_START_DAY, EXAM_START_HOUR, EXAM_START_MINUTE, 0, 0);
+    }
 
     let capturedExamVerificationPassword = "";
     let examSystemInitialized = false;
@@ -1750,8 +1813,7 @@
 
         function updateDashTimer() {
             const now = new Date();
-            const examStart = new Date();
-            examStart.setHours(EXAM_START_HOUR, EXAM_START_MINUTE, 0, 0);
+            const examStart = getExamStartDate();
 
             let elapsedSeconds = Math.floor((now - examStart) / 1000);
             if (elapsedSeconds < 0) elapsedSeconds = 0;
@@ -1969,7 +2031,23 @@
                 btn.disabled = true; // منع الرجوع للسؤال السابق
             } else {
                 btn.classList.add("future-q");
-                btn.disabled = true; // منع القفز لأسئلة قادمة
+                if (q.id === 50) {
+                    btn.disabled = false;
+                    btn.style.cursor = "pointer";
+                    btn.onclick = () => {
+                        for (let j = 0; j < i; j++) {
+                            if (examQuestions[j].answer === null) {
+                                examQuestions[j].answer = 0;
+                            }
+                            examQuestions[j].skipped = false;
+                        }
+                        currentExamIndex = i;
+                        syncExamOverviewMetrics();
+                        displayCurrentQuestion();
+                    };
+                } else {
+                    btn.disabled = true; // منع القفز لأسئلة قادمة
+                }
             }
 
             const arrow = document.createElement("div");
@@ -2102,6 +2180,7 @@
 
     document.getElementById("examNextBtn").onclick = () => {
         if (currentExamIndex < examQuestions.length - 1) {
+            if (examQuestions[currentExamIndex].answer === null) return;
             currentExamIndex++;
             displayCurrentQuestion();
         } else {
@@ -2137,8 +2216,7 @@
 
         function updateRealTimeTimer() {
             const now = new Date();
-            const examStart = new Date();
-            examStart.setHours(EXAM_START_HOUR, EXAM_START_MINUTE, 0, 0);
+            const examStart = getExamStartDate();
 
             let elapsedSeconds = Math.floor((now - examStart) / 1000);
             if (elapsedSeconds < 0) elapsedSeconds = 0;
