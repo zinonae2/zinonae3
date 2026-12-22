@@ -32,6 +32,7 @@
             margin: 0;
             background: #1c1c1e;
             color: #e0e0e0;
+            overflow-x: hidden;
         }
 
         #dashboard-container { display: block; }
@@ -304,6 +305,16 @@
             font-weight: 500;
             white-space: nowrap;
             text-align: right;
+        }
+
+        .exam-details-row.course-row {
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .exam-details-row.course-row .value {
+            white-space: normal;
+            line-height: 1.35;
         }
 
         .exam-details .value.status-Available {
@@ -1127,6 +1138,441 @@
         .success-modal-title { font-size: 16px; font-weight: bold; color: #ffffff; margin-bottom: 16px; }
         .success-modal-body-text { font-size: 14px; color: #cbd5e0; line-height: 1.5; margin-bottom: 22px; }
         .success-modal-action-btn { width: 100%; padding: 12px; background-color: #10b981; color: #ffffff; border: none; border-radius: 8px; font-size: 16px; font-weight: 600; cursor: pointer; }
+
+        /* ===== Light Mode: Confirm Finish Exam & Uploading / Success Screens ===== */
+        body[data-theme="light"] #confirm-modal-overlay {
+            background: rgba(0, 0, 0, 0.35);
+        }
+
+        body[data-theme="light"] #confirm-modal-overlay .notif-box {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.18);
+        }
+
+        body[data-theme="light"] #confirm-modal-overlay .notif-badge {
+            background: #2972e6;
+            border: 3px solid #ffffff;
+            outline: none;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.14);
+        }
+
+        body[data-theme="light"] #confirm-modal-overlay .notif-title {
+            color: #222222;
+            font-weight: 500;
+        }
+
+        body[data-theme="light"] #confirm-modal-overlay .notif-text {
+            color: #222222;
+            font-weight: 400;
+        }
+
+        body[data-theme="light"] #confirm-modal-overlay .notif-ok-btn {
+            background: #2972e6;
+            color: #ffffff;
+            border-radius: 5px;
+            font-weight: 500;
+        }
+
+        body[data-theme="light"] #uploading-screen-container,
+        body[data-theme="light"] .upload-screen {
+            background-color: #ffffff;
+        }
+
+        body[data-theme="light"] .upload-header-arrow {
+            color: #9ca3af;
+        }
+
+        body[data-theme="light"] .upload-success-checkmark-circle {
+            background-color: #49c964;
+        }
+
+        body[data-theme="light"] .upload-main-title {
+            color: #111827;
+        }
+
+        body[data-theme="light"] .upload-status-card {
+            background-color: #f3f4f6;
+            border: 1px solid #e5e7eb;
+        }
+
+        body[data-theme="light"] .upload-status-text {
+            color: #1f2937;
+        }
+
+        body[data-theme="light"] .upload-status-percentage-aside {
+            color: #4b5563;
+        }
+
+        body[data-theme="light"] .upload-progress-track {
+            background-color: #e5e7eb;
+        }
+
+        body[data-theme="light"] .upload-progress-fill {
+            background-color: #49c964;
+        }
+
+        body[data-theme="light"] .upload-list-btn {
+            background-color: #e5e7eb;
+            color: #9ca3af;
+        }
+
+        body[data-theme="light"] .upload-list-btn.ready {
+            background-color: #2972e6;
+            color: #ffffff;
+        }
+
+        body[data-theme="light"] .success-notification-overlay {
+            background: rgba(0, 0, 0, 0.42);
+        }
+
+        body[data-theme="light"] .success-notification-box {
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 6px;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.18);
+        }
+
+        body[data-theme="light"] .success-modal-circle-badge {
+            background: #49c964;
+            border: 3px solid #ffffff;
+            outline: none;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.14);
+        }
+
+        body[data-theme="light"] .success-modal-title {
+            color: #222222;
+            font-weight: 500;
+        }
+
+        body[data-theme="light"] .success-modal-body-text {
+            color: #333333;
+        }
+
+        body[data-theme="light"] .success-modal-action-btn {
+            background-color: #49c964;
+            color: #ffffff;
+            border-radius: 4px;
+            font-weight: 500;
+        }
+
+        /* =========================================
+6. شاشة تجهيز الاختبار (Preparing Your Exam)
+           ========================================= */
+        #preparing-exam-overlay,
+        #preparing-exam-overlay * {
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        #preparing-exam-overlay {
+            position: fixed;
+            inset: 0;
+            background: #222428;
+            z-index: 6500;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            transform: translateX(-100%);
+            transition: transform 0.38s cubic-bezier(0.32, 0.72, 0, 1), filter 0.38s ease;
+            will-change: transform;
+            box-shadow: 12px 0 36px rgba(0, 0, 0, 0.55);
+        }
+
+        #preparing-exam-overlay.slide-in {
+            transform: translateX(0);
+        }
+
+        #preparing-exam-overlay.slide-out-right {
+            transform: translateX(28%);
+            filter: brightness(0.6);
+        }
+
+        .prep-card {
+            width: min(440px, 92vw);
+            background: linear-gradient(180deg, #161b24 0%, #10141b 100%);
+            border-radius: 24px;
+            padding: 38px 34px 40px;
+            box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.085);
+            text-align: left;
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+        }
+
+        .prep-icon-badge {
+            width: 62px;
+            height: 62px;
+            border-radius: 16px;
+            background: #e4edf8;
+            box-shadow: 0 6px 24px rgba(83, 152, 247, 0.28);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 24px;
+            animation: prepIconBreathe 2.2s ease-in-out infinite;
+        }
+
+        #preparing-exam-overlay.is-ready .prep-icon-badge {
+            animation: none;
+            box-shadow: 0 6px 28px rgba(78, 157, 248, 0.44);
+        }
+
+        .prep-icon-badge svg {
+            width: 30px;
+            height: 32px;
+            display: block;
+        }
+
+        .prep-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #f8fafc;
+            margin-bottom: 10px;
+            letter-spacing: -0.35px;
+            line-height: 1.25;
+        }
+
+        .prep-subtitle {
+            font-size: 15.5px;
+            font-weight: 400;
+            color: #9ba5b4;
+            line-height: 1.55;
+            margin-bottom: 34px;
+            max-width: 340px;
+        }
+
+        .prep-steps-list {
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .prep-step {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            position: relative;
+            min-height: 60px;
+        }
+
+        /* المسار الخافت بين الخطوات */
+        .prep-step:not(:last-child)::before {
+            content: "";
+            position: absolute;
+            left: 13px;
+            top: 46px;
+            height: 28px;
+            width: 2px;
+            background: rgba(255, 255, 255, 0.14);
+            border-radius: 1px;
+            z-index: 1;
+        }
+
+        /* المسار المضيء الذي يمتد تدريجياً عند إكمال كل خطوة */
+        .prep-step:not(:last-child)::after {
+            content: "";
+            position: absolute;
+            left: 13px;
+            top: 46px;
+            height: 28px;
+            width: 2px;
+            background: #dbe5f1;
+            border-radius: 1px;
+            z-index: 1;
+            transform: scaleY(0);
+            transform-origin: top center;
+            transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .prep-step.done:not(:last-child)::after {
+            transform: scaleY(1);
+        }
+
+        .prep-node-wrap {
+            width: 28px;
+            height: 28px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .prep-node-wrap::after {
+            content: "";
+            position: absolute;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.9) 0%, rgba(78, 157, 248, 0.6) 55%, rgba(78, 157, 248, 0) 100%);
+            opacity: 0;
+            transform: scale(0.8);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .prep-step.just-done .prep-node-wrap::after {
+            animation: prepHaloBurst 0.48s ease-out forwards;
+        }
+
+        .prep-circle {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #121720;
+            border: 2.2px solid rgba(255, 255, 255, 0.34);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            z-index: 2;
+            transition: width 0.22s ease, height 0.22s ease, background 0.22s ease, border-color 0.22s ease, box-shadow 0.25s ease;
+        }
+
+        .prep-circle svg {
+            width: 13px;
+            height: 13px;
+            stroke: #ffffff;
+            stroke-width: 2.7;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            fill: none;
+            opacity: 0;
+        }
+
+        .prep-circle svg polyline {
+            stroke-dasharray: 20;
+            stroke-dashoffset: 20;
+            transition: stroke-dashoffset 0.18s cubic-bezier(0.22, 1, 0.36, 1) 0.02s;
+        }
+
+        /* مؤشر التحميل الدائري الحي للخطوة النشطة */
+        .prep-step.active .prep-circle {
+            width: 28px;
+            height: 28px;
+            background: #121720;
+            border: 2.6px solid rgba(78, 157, 248, 0.22);
+            border-top-color: #5ea9ff;
+            border-right-color: #5ea9ff;
+            box-shadow: 0 0 14px rgba(78, 157, 248, 0.35);
+            animation: prepSpin 0.72s linear infinite;
+        }
+
+        .prep-step.done .prep-circle {
+            width: 24px;
+            height: 24px;
+            background: #4a9eff;
+            border: 2px solid #4a9eff;
+            box-shadow: 0 0 10px rgba(74, 158, 255, 0.4);
+            animation: none;
+        }
+
+        .prep-step.done .prep-circle svg {
+            opacity: 1;
+        }
+
+        .prep-step.done .prep-circle svg polyline {
+            stroke-dashoffset: 0;
+        }
+
+        .prep-step.just-done .prep-circle {
+            animation: prepDoneFlash 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .prep-label {
+            font-size: 16px;
+            font-weight: 500;
+            color: #6e7889;
+            line-height: 1.35;
+            letter-spacing: -0.1px;
+            transition: color 0.24s ease, opacity 0.24s ease;
+        }
+
+        .prep-step.active .prep-label {
+            color: #ffffff;
+        }
+
+        .prep-step.done .prep-label {
+            color: #eef2f7;
+        }
+
+        .prep-step.final-step.done .prep-label {
+            color: #4fa3ff;
+            font-weight: 600;
+        }
+
+        @media (max-width: 400px) {
+            .prep-card {
+                padding: 28px 22px 30px;
+                border-radius: 20px;
+            }
+            .prep-icon-badge {
+                width: 54px;
+                height: 54px;
+                margin-bottom: 18px;
+            }
+            .prep-title { font-size: 21px; }
+            .prep-subtitle { font-size: 14px; margin-bottom: 26px; }
+            .prep-step { min-height: 54px; gap: 15px; }
+            .prep-step:not(:last-child)::before,
+            .prep-step:not(:last-child)::after {
+                top: 43px;
+                height: 22px;
+            }
+            .prep-label { font-size: 14.5px; }
+        }
+
+        @keyframes prepSpin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes prepIconBreathe {
+            0%, 100% {
+                box-shadow: 0 0 14px rgba(83, 152, 247, 0.2);
+                transform: scale(1);
+            }
+            50% {
+                box-shadow: 0 0 24px rgba(105, 175, 255, 0.42);
+                transform: scale(1.025);
+            }
+        }
+
+        @keyframes prepDoneFlash {
+            0% {
+                background: #eaf4ff;
+                border-color: #ffffff;
+                box-shadow: 0 0 18px 5px rgba(145, 205, 255, 0.9);
+                transform: scale(1.18);
+            }
+            60% {
+                background: #67adff;
+                border-color: #67adff;
+                box-shadow: 0 0 12px 2px rgba(78, 157, 248, 0.55);
+                transform: scale(1.04);
+            }
+            100% {
+                background: #4a9eff;
+                border-color: #4a9eff;
+                box-shadow: 0 0 8px rgba(74, 158, 255, 0.38);
+                transform: scale(1);
+            }
+        }
+
+        @keyframes prepHaloBurst {
+            0% {
+                opacity: 0.95;
+                transform: scale(0.95);
+            }
+            100% {
+                opacity: 0;
+                transform: scale(2.25);
+            }
+        }
     </style>
 </head>
 
@@ -1203,10 +1649,10 @@
         <div id="exams-container">
             <div class="exam-card" onclick="toggleExamCard(this)">
                 <div class="exam-header">
-                    <div class="exam-title">NUR 419 Final Exam</div>
+                    <div class="exam-title">NUR 411 Final Exam</div>
                     <div class="exam-date">
                         <div>
-                            <span style="color: #ffffff;">22 Dec 2026</span><br>10:30 AM
+                            <span style="color: #ffffff;">23 Dec 2026</span><br>08:00 AM
                         </div>
                         <span class="arrow-toggle">▼</span>
                     </div>
@@ -1215,7 +1661,7 @@
                 <div class="exam-details collapsed">
                     <div class="exam-details-row course-row">
                         <span class="exam-details-label">Course</span> 
-                        <span class="value">Gerontological Nursing</span>
+                        <span class="value">Nursing Research and Evidence Based Practice</span>
                     </div>
                     <div class="exam-details-row">
                         <span class="exam-details-label">Duration</span> 
@@ -1246,7 +1692,7 @@
     <div id="exam-start-page">
         <div class="page-header">
             <span class="back-arrow" onclick="goBackToDashboard()">&#8592;</span>
-            <span style="font-weight: bold; color: white;">NUR 419 Final Exam</span>
+            <span style="font-weight: bold; color: white;">NUR 411 Final Exam</span>
         </div>
         <div class="detail-list">
             <div class="detail-item">
@@ -1255,7 +1701,7 @@
                 </div>
                 <div class="detail-info-box">
                     <span class="dt-label">Course</span>
-                    <span class="dt-value">Gerontological Nursing</span>
+                    <span class="dt-value">Nursing Research and Evidence Based Practice</span>
                 </div>
             </div>
 
@@ -1565,10 +2011,10 @@
         <div id="post-exams-container">
             <div class="exam-card" onclick="toggleExamCard(this)">
                 <div class="exam-header">
-                    <div class="exam-title">NUR 419 Final Exam</div>
+                    <div class="exam-title">NUR 411 Final Exam</div>
                     <div class="exam-date">
                         <div>
-                            <span style="color: #ffffff;">22 Dec 2026</span><br>10:30 AM
+                            <span style="color: #ffffff;">23 Dec 2026</span><br>08:00 AM
                         </div>
                         <span class="arrow-toggle">▼</span>
                     </div>
@@ -1577,7 +2023,7 @@
                 <div class="exam-details collapsed">
                     <div class="exam-details-row course-row">
                         <span class="exam-details-label">Course</span> 
-                        <span class="value">Gerontological Nursing</span>
+                        <span class="value">Nursing Research and Evidence Based Practice</span>
                     </div>
                     <div class="exam-details-row">
                         <span class="exam-details-label">Duration</span> 
@@ -1703,13 +2149,66 @@
     </div>
 </div>
 
+<div id="preparing-exam-overlay" aria-live="polite">
+    <div class="prep-card">
+        <div class="prep-icon-badge" aria-hidden="true">
+            <svg viewBox="0 0 24 26" xmlns="http://www.w3.org/2000/svg">
+                <path d="M5 1.5H14.2L20.5 7.8V22.5C20.5 23.6 19.6 24.5 18.5 24.5H5C3.9 24.5 3 23.6 3 22.5V3.5C3 2.4 3.9 1.5 5 1.5Z" fill="#5398f7"/>
+                <path d="M14.2 1.5V6.3C14.2 7.1 14.9 7.8 15.7 7.8H20.5L14.2 1.5Z" fill="#a8cdfc"/>
+                <rect x="7" y="13.2" width="6.5" height="1.9" rx="0.95" fill="#eaf2ff"/>
+                <rect x="7" y="17.2" width="9.5" height="1.9" rx="0.95" fill="#eaf2ff"/>
+            </svg>
+        </div>
+        <div class="prep-title">Preparing Your Exam</div>
+        <div class="prep-subtitle">Please wait while we securely prepare your exam.</div>
+        <div class="prep-steps-list" id="prepStepsList">
+            <div class="prep-step" data-step="0">
+                <div class="prep-node-wrap">
+                    <div class="prep-circle"><svg viewBox="0 0 14 14"><polyline points="2.5 7.2 5.7 10.3 11.5 3.7"/></svg></div>
+                </div>
+                <span class="prep-label">Setting up your exam...</span>
+            </div>
+            <div class="prep-step" data-step="1">
+                <div class="prep-node-wrap">
+                    <div class="prep-circle"><svg viewBox="0 0 14 14"><polyline points="2.5 7.2 5.7 10.3 11.5 3.7"/></svg></div>
+                </div>
+                <span class="prep-label">Verifying exam content...</span>
+            </div>
+            <div class="prep-step" data-step="2">
+                <div class="prep-node-wrap">
+                    <div class="prep-circle"><svg viewBox="0 0 14 14"><polyline points="2.5 7.2 5.7 10.3 11.5 3.7"/></svg></div>
+                </div>
+                <span class="prep-label">Preparing your questions...</span>
+            </div>
+            <div class="prep-step" data-step="3">
+                <div class="prep-node-wrap">
+                    <div class="prep-circle"><svg viewBox="0 0 14 14"><polyline points="2.5 7.2 5.7 10.3 11.5 3.7"/></svg></div>
+                </div>
+                <span class="prep-label">Loading exam resources...</span>
+            </div>
+            <div class="prep-step" data-step="4">
+                <div class="prep-node-wrap">
+                    <div class="prep-circle"><svg viewBox="0 0 14 14"><polyline points="2.5 7.2 5.7 10.3 11.5 3.7"/></svg></div>
+                </div>
+                <span class="prep-label">Finalizing your exam...</span>
+            </div>
+            <div class="prep-step final-step" data-step="5">
+                <div class="prep-node-wrap">
+                    <div class="prep-circle"><svg viewBox="0 0 14 14"><polyline points="2.5 7.2 5.7 10.3 11.5 3.7"/></svg></div>
+                </div>
+                <span class="prep-label">Your exam is ready.</span>
+            </div>
+        </div>
+    </div>
+</div>
+
 <script>
-    // حدد تاريخ ووقت بداية الاختبار هنا (نظام 24 ساعة: 10 = 10 صباحاً، 30 = 30 دقيقة)
+    // حدد تاريخ ووقت بداية الاختبار هنا (نظام 24 ساعة: 13 = 1 ظهراً، 0 = 00 دقيقة)
     const EXAM_START_YEAR = 2026;
     const EXAM_START_MONTH = 12; // الشهر (1-12)
-    const EXAM_START_DAY = 22;
-    const EXAM_START_HOUR = 10; 
-    const EXAM_START_MINUTE = 30;
+    const EXAM_START_DAY = 23;
+    const EXAM_START_HOUR = 8; 
+    const EXAM_START_MINUTE = 0;
 
     function getExamStartDate() {
         return new Date(EXAM_START_YEAR, EXAM_START_MONTH - 1, EXAM_START_DAY, EXAM_START_HOUR, EXAM_START_MINUTE, 0, 0);
@@ -1879,9 +2378,116 @@
         document.getElementById('ios-alert-overlay').style.display = 'none';
     }
 
+    let preparingTimers = [];
+
+    function clearPreparingTimers() {
+        preparingTimers.forEach(t => clearTimeout(t));
+        preparingTimers = [];
+    }
+
     function confirmiOSAlert() {
         closeiOSAlert();
-        actuallyStartExam();
+        startPreparingExamFlow();
+    }
+
+    function startPreparingExamFlow() {
+        clearPreparingTimers();
+        closeLockNotification(null);
+
+        const overlay = document.getElementById('preparing-exam-overlay');
+        const dashboard = document.getElementById('dashboard-container');
+        const steps = Array.from(document.querySelectorAll('#prepStepsList .prep-step'));
+
+        // إعادة تعيين جميع الخطوات
+        steps.forEach(step => {
+            step.classList.remove('active', 'done', 'just-done');
+        });
+
+        overlay.classList.remove('slide-in', 'slide-out-right', 'is-ready');
+        overlay.style.display = 'flex';
+        dashboard.style.transition = 'transform 0.38s cubic-bezier(0.32, 0.72, 0, 1), filter 0.38s ease';
+
+        void overlay.offsetWidth;
+        overlay.classList.add('slide-in');
+        dashboard.style.transform = 'translateX(18%)';
+        dashboard.style.filter = 'brightness(0.62)';
+
+        function markActive(index) {
+            if (steps[index]) {
+                steps[index].classList.remove('done', 'just-done');
+                steps[index].classList.add('active');
+            }
+        }
+
+        function markDone(index) {
+            const step = steps[index];
+            if (!step) return;
+            step.classList.remove('active');
+            step.classList.add('done', 'just-done');
+            if (index === steps.length - 1) {
+                overlay.classList.add('is-ready');
+            }
+            const cleanTimer = setTimeout(() => {
+                step.classList.remove('just-done');
+            }, 500);
+            preparingTimers.push(cleanTimer);
+        }
+
+        // تسلسل خطوات سريع (ضعف السرعة)
+        const schedule = [
+            { at: 70,   fn: () => markActive(0) },
+            { at: 270,  fn: () => { markDone(0); markActive(1); } },
+            { at: 490,  fn: () => { markDone(1); markActive(2); } },
+            { at: 720,  fn: () => { markDone(2); markActive(3); } },
+            { at: 970,  fn: () => { markDone(3); markActive(4); } },
+            { at: 1340, fn: () => { markDone(4); markActive(5); } },
+            { at: 1460, fn: () => { markDone(5); } },
+            { at: 1790, fn: () => transitionFromPreparingToExam() }
+        ];
+
+        schedule.forEach(item => {
+            preparingTimers.push(setTimeout(item.fn, item.at));
+        });
+    }
+
+    function transitionFromPreparingToExam() {
+        const overlay = document.getElementById('preparing-exam-overlay');
+        const dashboard = document.getElementById('dashboard-container');
+        const examContainer = document.getElementById('exam-interface-container');
+
+        dashboard.style.display = 'none';
+        dashboard.style.transform = '';
+        dashboard.style.filter = '';
+        dashboard.style.transition = '';
+        clearInterval(dashboardTimerInterval);
+
+        examContainer.style.display = 'block';
+        examContainer.style.position = 'fixed';
+        examContainer.style.inset = '0';
+        examContainer.style.zIndex = '6600';
+        examContainer.style.boxShadow = '12px 0 36px rgba(0, 0, 0, 0.55)';
+        examContainer.style.transform = 'translateX(-100%)';
+        examContainer.style.transition = 'transform 0.4s cubic-bezier(0.32, 0.72, 0, 1)';
+        initExamSystem();
+
+        void examContainer.offsetWidth;
+
+        requestAnimationFrame(() => {
+            examContainer.style.transform = 'translateX(0)';
+            overlay.classList.remove('slide-in');
+            overlay.classList.add('slide-out-right');
+        });
+
+        preparingTimers.push(setTimeout(() => {
+            overlay.style.display = 'none';
+            overlay.classList.remove('slide-out-right', 'is-ready');
+            examContainer.style.position = '';
+            examContainer.style.inset = '';
+            examContainer.style.zIndex = '';
+            examContainer.style.boxShadow = '';
+            examContainer.style.transform = '';
+            examContainer.style.transition = '';
+        }, 420));
     }
 
     function actuallyStartExam() {
@@ -1916,56 +2522,64 @@
     }
 
     const bank = [
-        {q:"Which age-related structural change in the lungs primarily reduces gas exchange efficiency in older adults?",a:["Increased elastin flexibility","Increased alveolar surface area","Loss of alveolar-capillary membrane integrity","Increased alveolar diameter with reduced surface area"],marks:"0.8"},
-{q:"A nurse is evaluating a patient’s peak expiratory flow rate. Which finding would most likely indicate poorly controlled asthma in an older adult?",a:["Values consistently at 80% of predicted","Values drop by 20% with exertion","Morning values consistently 65% of predicted","Values stable but with mild cough"],marks:"0.8"},
-{q:"In the diagnosis of asthma in older adults, which test helps distinguish it from COPD?",a:["Chest X-ray","Spirometry with bronchodilator response","Arterial blood gases","ECG"],marks:"0.8"},
-{q:"A nurse suspects an older adult may have tuberculosis (TB). Which of the following is the most appropriate initial action?",a:["Administer broad-spectrum antibiotics","Isolate the patient and obtain a sputum sample","Start inhaled corticosteroid therapy","Encourage deep-breathing exercises"],marks:"0.8"},
-{q:"A 75-year-old patient with COPD reports increased mucus production and difficulty clearing secretions. What is the best nursing intervention?",a:["Increase oxygen flow rate to 5 L/min","Encourage deep breathing exercises","Provide humidified air and hydration","Administer high-dose corticosteroids"],marks:"0.8"},
-{q:"Which nursing diagnosis is most appropriate for an older adult with advanced COPD and tachypnea?",a:["Ineffective coping","Risk for infection","Impaired gas exchange","Self-care deficit"],marks:"0.8"},
-{q:"Which of the following changes contributes to respiratory complications in older adults with kyphosis?",a:["Decreased diaphragmatic function","Improved thoracic expansion","Increased upper-lobe ventilation","Reduced lung compliance"],marks:"0.8"},
-{q:"What is an early and often overlooked sign of lung cancer in older adults?",a:["Recurrent low-grade fever","Chronic cough unresponsive to antibiotics","Productive cough with green sputum","Gradual increase in appetite"],marks:"0.8"},
-{q:"Which of the following describes a common atypical presentation of respiratory infection in the elderly?",a:["Rapid-onset fever","Dry cough and increased sputum production","Sudden confusion and reduced appetite","Increased sleep with low-grade fever"],marks:"0.8"},
-{q:"The decline in muscle mass and strength due to aging predisposes the older adult to which respiratory complication?",a:["Hyperventilation","Reduced cough effectiveness","Increased tidal volume","Enhanced mucociliary clearance"],marks:"0.8"},
-{q:"What is the most important teaching point from the nurse to the older client diagnosed with asthma?",a:["It is essential to rinse out the mouth after use of inhaled medications, especially steroids.","Asthma is treated with the same types of medications in older clients as in younger clients.","Place several rescue inhalers around the house and label them with brightly colored tape.","If a metered-dose inhaler is too difficult to use, a nebulizer can be used for treatments."],marks:"0.8"},
-{q:"Which finding in the older client with chronic obstructive pulmonary disease (COPD) most concerns the nurse?",a:["Controlled atrial fibrillation on the heart monitor","Cyanotic nail beds and clubbed fingers","Chronic cigarette smoking while at home reported","Cough in the morning producing clear sputum"],marks:"0.8"},
-{q:"What should the nurse keep in mind when teaching an older client about smoking cessation?",a:["Most people quit smoking several times before they are successful.","Bupropion (Zyban) is effective when used alone to decrease cravings.","A piece of nicotine gum should be chewed for 5 minutes of every waking hour.","Use of a nicotine patch is considered safe for anyone who has smoked regularly."],marks:"0.8"},
-{q:"When admitting an older client with chronic obstructive lung disease (COPD), which finding most concerns the nurse?",a:["Chronic cough with thick sputum","Calluses on both of the client’s elbows","Lives with child and grandchildren","Use of fire place for winter heat"],marks:"0.8"},
-{q:"The nurse is reviewing new medication orders for an older client with asthma. Which medication should the nurse question before providing it to the client?",a:["Aspirin","Levofloxacin","Coumadin","Amlodipine"],marks:"0.8"},
-{q:"An older client is prescribed isoniazid (INH) for 6 months. What should the nurse instruct the client about this medication?",a:["Avoid vitamin supplements.","Use alcohol only in small amounts.","Report yellow eyes or skin immediately.","Expect the finger and toe tingling to occur."],marks:"0.8"},
-{q:"The nurse has identified the diagnosis of ineffective airway clearance for an older client with pneumonia. Which intervention is most important to include when planning care for this client?",a:["Chest percussion on a schedule","Administer a cough suppressant","Teach smoking cessation","Administer the pneumococcal vaccine"],marks:"0.8"},
-{q:"The nurse is caring for a client with osteoarthritis and the client asks the nurse, “What is osteoarthritis?” Which statement should the nurse include in the teaching?",a:["“This is a metabolic bone disease.”","“The cartilage of the joints have become eroded.”","“The disease is caused by synovial inflammation.”","“This is a disease of the muscles around the joints.”"],marks:"0.8"},
-{q:"At the completion of an assessment the nurse determines that an older patient is at risk for the development of osteoporosis. What did the nurse assess in this patient?",a:["Obese with hip pain with ambulation","Ingests three glasses of skim milk daily","Eats three to five servings of shrimp and liver per week","Takes corticosteroids for 10 years for chronic pulmonary disease"],marks:"0.8"},
-{q:"The nurse is instructing the client on how to perform a balance exercise. Which information should the nurse include in the instruction?",a:["“Holding onto the chair, make big circles with a raised foot.”","“Holding onto the sink, stand on your toes rocking back on your heels.”","“Holding onto the chair, close your eyes then lift one leg and hold it up.”","“Holding onto the sink, raise your feet one at a time and try to let go and balance.”"],marks:"0.8"},
-{q:"An older patient is concerned that many friends are having joint replacements and wants to know what can be done to prevent having to have one as well. Which modifiable risk factor should the nurse suggest the patient focus on at this time?",a:["Physical inactivity","Cigarette smoking","Alcohol consumption","Body mass index (BMI)"],marks:"0.8"},
-{q:"The nurse is caring for a client with osteoarthritis and a recently repaired hip fracture. Which nursing diagnoses are the nurse’s priority?",a:["Risk for constipation","Impaired body image","Fatigue","Decreased mobility"],marks:"0.8"},
-{q:"The nurse reviewing the chart of an older client notes that kyphosis is present. Which assessment finding does the nurse anticipate?",a:["Back pain with anorexia","Posterior curvature with immobility","Thoracic rounding of the spine","Curve in the spine with an S-shape"],marks:"0.8"},
-{q:"The nurse is caring for an older patient recovering from a total hip replacement. Which intervention will prevent dislocation of the hip prosthesis?",a:["Encourage early ambulation.","Provide pain medication as needed.","Apply intermittent compression devices.","Place a wedge between the legs to keep the hip in abduction."],marks:"0.8"},
-{q:"Which nursing observation is the BEST indicator of fall risk in the client with osteoporosis?",a:["Experiencing muscle weakness around the knee when walking","Slowly changing from a sitting to a standing position","Rocking to get up from a chair","Slowly changing from a standing to a sitting position"],marks:"0.8"},
-{q:"An older client with arthritis is prescribed to begin an exercise regimen. How should the nurse instruct the client about exercising?",a:["Perform resistive exercises daily with weights.","Perform active range of motion to all joints every day.","Stretch all muscle groups for 20 minutes each day.","Decide which high-intensity isometric exercises are best for you."],marks:"0.8"},
-{q:"What are the two major endocrine problems of importance in gerontological nursing?",a:["Diabetes mellitus and thyroid disease","Heart disease and osteoporosis","Arthritis and hypertension","Dementia and osteoporosis"],marks:"0.8"},
-{q:"What normal change in the endocrine system is associated with aging?",a:["Increase in insulin sensitivity","Decrease in secretion of insulin","Increase in thyroid hormone production","Decrease in blood glucose levels"],marks:"0.8"},
-{q:"Which of the following is NOT a complication of inadequate glycemic control?",a:["Loss of vision or blindness","Peripheral neuropathies","Improved wound healing","Neurogenic bladder"],marks:"0.8"},
-{q:"What is a potential complication of inadequate glycemic control affecting the nervous system?",a:["Hypothyroidism","Stroke","Arthritis","Hypotension"],marks:"0.8"},
-{q:"Which of the following can cause hypoglycaemia?",a:["Eating a large meal","Excessive sleep","Too high a dose of insulin","Reduced water intake"],marks:"0.8"},
-{q:"What is characterized by a generalized reduction in metabolic function and a slowing of physical and mental activity?",a:["Hyperthyroidism","Hypothyroidism","Diabetes Mellitus","Insulin Resistance"],marks:"0.8"},
-{q:"What is the most common cause of primary hypothyroidism?",a:["Graves’ disease","Hashimoto’s thyroiditis","Cushing’s syndrome","Addison’s disease"],marks:"0.8"},
-{q:"What is hyperthyroidism a result of?",a:["Deficient iodine levels","Excess thyroid hormones","Insufficient insulin production","High blood glucose levels"],marks:"0.8"},
-{q:"What can cause high levels of blood glucose in diabetes mellitus?",a:["Excess iodine intake","Problems with insulin production or action","Excess thyroid hormone production","Insufficient calcium intake"],marks:"0.8"},
-{q:"Why should the nurse counsel an older patient with a history of occasional high blood glucose levels to stop smoking?",a:["To prevent need for HgA1C monitoring","To prevent rapid weight gain","To reduce the risk of developing type 2 diabetes mellitus","To reduce the risk of insulin dependence"],marks:"0.8"},
-{q:"The nurse is caring for an older patient with type 2 diabetes mellitus. What is the teaching priority for this patient?",a:["Provide written instructions in large print","Create a plan for hypoglycemic episodes","Provide instructions for good skin care","Educate regarding diabetic foot care"],marks:"0.8"},
-{q:"Metformin has been prescribed for an older patient with renal insufficiency and a new diagnosis of type 2 diabetes mellitus. What is the nurse’s priority action?",a:["Begin instruction on a new medication regime.","Hold the Metformin and contact the healthcare provider.","Obtain a fasting blood sugar prior to administration.","Instruct the patient on subcutaneous injections."],marks:"0.8"},
-{q:"The nurse is preparing discharge teaching for an older patient receiving insulin injections for diabetes. What should the nurse teach the patient about the insulin?",a:["Always keep insulin refrigerated.","Systematically rotate insulin injection sites.","Increase the amount of insulin before exercise.","Ketones in the urine signify a need for less insulin."],marks:"0.8"},
-{q:"Which of the following is not advisable in case of older person regarding administration of medications?",a:["Swallow medications in an upright position","Lie down immediately after taking the medication","Sitting upright for at least 1 hour after meals","Avoiding consumption of large meals"],marks:"0.8"},
-{q:"Which of the following gastritis is associated with H. pylori?",a:["Antral gland gastritis","Fundic gland gastritis","Erosive (haemorrhagic) gastritis","All the types mentioned here"],marks:"0.8"},
-{q:"Gastric volvulus is caused due to",a:["Relaxation of the ligaments supporting the stomach","H. pylori","Use of NSAIDs","Mucosal atrophy of the stomach"],marks:"0.8"},
-{q:"Diverticulitis is",a:["An infection or inflammation occurring in the diverticula","Liver and biliary disorder","Found in the duodenum","Formation of diverticula in the stomach"],marks:"0.8"},
-{q:"Which of the following is a common result of slowed GI muscle function in older adults?",a:["Faster transit time","Decreased incidence of acid reflux","Increased symptoms like constipation and acid reflux","Enhanced digestive enzyme production"],marks:"0.8"},
-{q:"An older resident is complaining of being constipated. Which action should the nurse take first when caring for this patient?",a:["Assess the diet for adequacy of fiber and fluids.","Determine what the patient means by constipation.","Obtain an order for a laxative and an enema if needed.","Encourage the patient to increase fluid intake and activity."],marks:"0.8"},
-{q:"Which patient is at most risk for liver cancer and needs education regarding liver cancer signs and symptoms? Select the best answer.",a:["A client with a history of colon polyps","A client with a diagnosis of diverticulitis","A client with a past history of smoking","A client with a history of hepatitis B infection"],marks:"0.8"},
-{q:"A nurse is performing a gastrointestinal assessment on an older adult. What assessment finding would the nurse be concerned with?",a:["Dyspepsia","Hiatal hernia","Hyperactive bowel sounds","Decreased ability to taste foods"],marks:"0.8"},
-{q:"The nurse is educating a daughter on how to properly feed her older mother. Following education, which observation by the nurse, indicates that the daughter still needs additional instruction?",a:["She checks to make sure the patient’s dentures are in place.","She makes sure that each bite is swallowed before providing the next bite.","She reminds the patient to chew the food after being placed in the patient’s mouth.","She makes sure that the patient remains in an upright position for 15 minutes after eating."],marks:"0.8"},
-{q:"An older client is newly diagnosed with gastroesophageal reflux disease. What education should the nurse give them about this disease and heartburn issues?",a:["If symptoms are felt, it is best to lie down.","It should not put the older patient at increased risk for cancer.","It may cause severe chest pain that mimics cardiac symptoms.","It is best to eat three times a day; food restrictions are not necessary."],marks:"0.8"},
-{q:"What should the nurse teach an older patient about colorectal cancer?",a:["Colorectal cancer can be detected by fecal occult blood testing.","Colorectal cancer risk in older clients decreases with NSAIDS use.","Colorectal cancer can be detected by measuring carcinoembryonic antigen (CEA).","Colorectal cancer occurs less frequently in those with a history of ulcerative colitis."],marks:"0.8"},
+        {q:"In a quantitative study, the researcher writes: “This study aims to evaluate the effect of a structured educational program on nurses’ knowledge regarding pain management among staff nurses in three tertiary hospitals.” Which term best describes this sentence?",a:["Statement of purpose","Research problem","Research question","Null hypothesis"],marks:"0.68"},
+{q:"A hypothesis states: “Nurses who receive mindfulness training will report lower stress levels than nurses who do not receive the training.” How can this hypothesis be classified?",a:["Nondirectional research hypothesis","Directional research hypothesis","Null hypothesis","Qualitative hypothesis"],marks:"0.68"},
+{q:"A proposed hypothesis states: “Nurse–physician collaboration influences job satisfaction.” Which characteristic of a directional research hypothesis is missing?",a:["Identification of the study variables","Statement of a relationship between variables","Specification of the direction of the relationship","Identification of the study population"],marks:"0.68"},
+{q:"A researcher writes: “There is no difference in stress levels between nurses who receive mindfulness training and those who do not.” This statement is:",a:["An example of a directional hypothesis","A null hypothesis","A phenomenological question","A problem statement"],marks:"0.68"},
+{q:"A nurse researcher writes: “Nursing literature contains few empirical studies examining resilience among Saudi novice nurses.” This sentence is highlighting:",a:["Sampling method","Theoretical framework","Gap in current knowledge","Ethical limitation"],marks:"0.68"},
+{q:"Which statement is consistent with a quantitative research purpose?",a:["“To explore how nurses experience ethical dilemmas in oncology units.”","“To understand the meaning of living with chronic heart failure in older adults.”","“To compare depression scores between patients receiving group counseling and those receiving usual care.”","“To describe the cultural significance of caregiving rituals.”"],marks:"0.68"},
+{q:"Which term refers to an area of concern, a gap in knowledge, or a situation that needs improvement and can be investigated through research?",a:["Research question","Research problem","Hypothesis","Data analysis"],marks:"0.68"},
+{q:"A nurse develops the following quantitative question: “What is the average level of medication adherence among patients with type 2 diabetes?” This question aims to:",a:["Explore meaning","Describe a single variable","Test an intervention","Build a theory"],marks:"0.68"},
+{q:"Which section of a research proposal clearly and concisely explains the research problem, its background, consequences, and the existing knowledge gap?",a:["Purpose statement","Problem statement","Literature review","Conceptual framework"],marks:"0.68"},
+{q:"A nurse is critiquing a study and notes that the problem statement is comprehensive, covering many populations, settings, and outcomes without a clear focus. Which critique is appropriate?",a:["The problem is insignificant.","The problem lacks clarity and needs narrowing.","The problem is unrelated to nursing.","The problem is too simple for research."],marks:"0.68"},
+{q:"A nurse researcher wants to study the relationship between job stress and job satisfaction without manipulating any variables. Which design is most appropriate?",a:["Randomized controlled trial","Quasi-experimental design","Correlational design","Crossover design"],marks:"0.68"},
+{q:"Researchers measure blood pressure in a group of adults once during a health campaign. Which time dimension is used?",a:["Longitudinal","Prospective","Cross-sectional","Time-series"],marks:"0.68"},
+{q:"Patients receive music therapy for agitation, while another group receives usual care without random assignment. What type of design is this?",a:["Randomized Controlled Trial","Quasi-experimental","Correlational","Crossover"],marks:"0.68"},
+{q:"A researcher compares outcomes in the same patients before and after an intervention. Which comparison type is this?",a:["Between-subjects","Within-subjects","Case-control","Cohort"],marks:"0.68"},
+{q:"In a study, participants receive intervention “A” first and then intervention “B,” serving as their own controls. What design is used?",a:["Posttest-only","Nonequivalent control group","Crossover","Correlational"],marks:"0.68"},
+{q:"A researcher wants to establish causality between an intervention and outcome. Which design provides the strongest evidence?",a:["Descriptive","Correlational","Randomized controlled trial","Cross-sectional"],marks:"0.68"},
+{q:"Data are collected multiple times before and after an intervention to observe trends over time. Which design is this?",a:["Cross-sectional","Time-series","Posttest-only","Case-control"],marks:"0.68"},
+{q:"Participants are followed over five years to observe disease development. Which design is this?",a:["Cross-sectional","Prospective cohort","Case-control","Posttest-only"],marks:"0.68"},
+{q:"A nurse researcher wants to compare male and female nurses’ stress levels at one time point. Which comparison is this?",a:["Within-subjects","Between-subjects","Crossover","Time-series"],marks:"0.68"},
+{q:"A researcher introduces an intervention and uses a comparison group without random assignment. How is this design classified?",a:["True experiment","Quasi-experiment","Correlational","Descriptive"],marks:"0.68"},
+{q:"A study includes multiple hospitals to improve generalizability. Which validity is enhanced?",a:["Internal validity","External validity","Statistical validity","Construct validity"],marks:"0.68"},
+{q:"Which design is considered the gold standard for establishing cause and effect?",a:["Correlational","Descriptive","Randomized controlled trial","Cross-sectional"],marks:"0.68"},
+{q:"In a longitudinal cohort study, researchers follow newly hired nurses for three years to assess burnout development. Which issue is most likely to threaten the study’s validity over time?",a:["Selection bias","Attrition","Instrumentation","Randomization failure"],marks:"0.68"},
+{q:"A researcher examines whether nurses who worked night shifts during the past five years have higher rates of hypertension than nurses who did not. Hypertension status is assessed in the present. Which design is most appropriate?",a:["Prospective cohort","Retrospective correlational (case-control)","Randomized controlled trial","Cross-sectional experimental"],marks:"0.68"},
+{q:"A researcher wants to test whether a new simulation-based teaching strategy improves students’ critical thinking skills. Two intact classes are compared, one receiving the intervention and one receiving traditional teaching. No randomization is used. Which conclusion is most accurate?",a:["Causality can be confidently established","The study is experimental because an intervention is used","The study is quasi-experimental with weaker causal inference","The study is nonexperimental because groups were intact"],marks:"0.68"},
+{q:"Researchers restrict their sample to female nurses aged 25–35 to reduce variability. Which confounding control strategy is being used?",a:["Matching","Homogeneity","Randomization","Statistical control"],marks:"0.68"},
+{q:"A researcher evaluating nurse fatigue recruited participants from a weekday morning shift, where staffing levels are typically higher than on other shifts. The results show unusually low fatigue scores. Which interpretation best explains the outcome?",a:["The study sample was representative of all nursing shifts","The sampling approach introduced selection bias","The fatigue measurement instrument lacked scoring validity","The sample size was excessively large"],marks:"0.68"},
+{q:"A study aims to understand hydration practices among community-dwelling older adults across the country. Participants are recruited from facilities that granted permission for data collection. The recruited group represents the:",a:["Census group","Sampling frame","Target population","Accessible population"],marks:"0.68"},
+{q:"A study includes adults who can perform daily activities independently and excludes those with conditions affecting cognition or communication. What does this set of specifications represent?",a:["Sampling precision estimate","Eligibility criteria","Population definition","Data authenticity requirement"],marks:"0.68"},
+{q:"A nursing student collects responses from individuals present in the outpatient waiting area during her scheduled clinical hours. Which sampling technique is used?",a:["Quota sampling","Systematic sampling","Convenience sampling","Stratified sampling"],marks:"0.68"},
+{q:"To reflect the distribution of first-, second-, and third-year nursing students, a researcher predetermines how many students to recruit from each level and stops enrollment from a level once the predetermined number is reached. This approach best describes which sampling method?",a:["Quota sampling","Multistage sampling","Cluster sampling","Consecutive sampling"],marks:"0.68"},
+{q:"A study collects information from every patient admitted for asthma over a specified 8-week period, without selecting among eligible cases. Which sampling method is used?",a:["Purposive sampling","Cluster sampling","Consecutive sampling","Systematic sampling"],marks:"0.68"},
+{q:"A study explores adaptation among individuals with chronic obstructive pulmonary disease. Participants are selected based on the presence of this chronic illness. Which method is being applied?",a:["Purposive sampling","Simple random sampling","Quasi-random sampling","Consecutive sampling"],marks:"0.68"},
+{q:"To ensure representation across three hospital departments: ICU, surgical, and maternity, a researcher creates a list for each area and randomly selects participants from each list. What is the primary strength of this method?",a:["It reduces training time for data collectors","It increases representativeness across subgroups","It minimizes the need for eligibility criteria","It eliminates all sampling error"],marks:"0.68"},
+{q:"A researcher uses a numbered registry of patients receiving cardiac follow-up care and selects participants at regular intervals, starting with a randomly chosen number. Which approach does this describe?",a:["Snowball sampling","Quota sampling","Stratified sampling","Systematic sampling"],marks:"0.68"},
+{q:"A researcher uses a structured checklist to document whether specific steps of a wound-care procedure are completed. Observations occur during routine clinical rounds. Which data collection method is being used?",a:["Document analysis","In vitro measurement","Structured observation","Unstructured interview"],marks:"0.68"},
+{q:"A study requires equal opportunity for all nurses across a hospital’s units to be selected in this specific study. The researcher wants independence in the selection process and avoids convenience-based approaches. Which method best meets this requirement?",a:["Random sampling","Purposive sampling","Consecutive sampling","Event sampling"],marks:"0.68"},
+{q:"A research team needs to obtain factual information about medication times administered during each shift. The data must reflect actions performed rather than participants’ opinions. Which method is most appropriate?",a:["Self-report questionnaire","Visual analog scale","Structured observation","Focus group interview"],marks:"0.68"},
+{q:"A nurse wants to measure the intensity of itching in postoperative patients. He plans to use a horizontal line anchored with “no itching” and “worst possible itching,” allowing participants to mark a point along it. Which measurement tool is she selecting?",a:["Likert-type scale","Visual analog scale","Semantic differential scale","Ordinal ranking scale"],marks:"0.68"},
+{q:"A study examining fluid status requires direct assessment of participants’ body temperature and blood pressure during data collection. Which type of measure does this represent?",a:["Narrative observation","In vitro measurement","In vivo biophysiologic measurement","Self-evaluation scale"],marks:"0.68"},
+{q:"A researcher reviews preliminary data and realizes that younger participants are overrepresented compared with the general clinic population. She decides to redesign the sampling approach to ensure proportional participation by each age group. Which method best addresses the issue?",a:["Systematic sampling","Stratified sampling","Convenience sampling","Time sampling"],marks:"0.68"},
+{q:"A researcher uses a new anxiety scale. People with similar conditions get very different scores, even though the scale is used in the same way. What is the most likely problem?",a:["Poor reliability of the instrument","Excessively large sample size","Lack of subgroup stratification","Inappropriate sampling frame"],marks:"0.68"},
+{q:"A pretest is to a posttest as which of the following?",a:["The placebo effect is to the Hawthorne effect","A baseline measure is to a final outcome measure","Blinding is to matching","Attrition is to a mortality threat"],marks:"0.68"},
+{q:"Constancy of conditions is often enhanced through which of the following?",a:["Collect data at the same time every day","Using a crossover design","Maximizing the external validity of the study","Avoiding carryover effects"],marks:"0.68"},
+{q:"In a case-control design, a frequently used method of controlling confounding variables is which of the following?",a:["Using participants as their own controls","Matching of cases and controls on confounding variables","Randomization to groups","Homogeneity of the sample"],marks:"0.68"},
+{q:"The threat to internal validity that occurs when external co-occurring events or conditions affect outcomes is the threat known as which of the following?",a:["Maturation","Selection","Testing","History"],marks:"0.68"},
+{q:"In a nonequivalent control group design, the most serious threat to internal validity is which of the following?",a:["Testing","Selection","Maturation","History"],marks:"0.68"},
+{q:"A study is internally valid to the extent that which of the following has taken place?",a:["All alternative explanations to the independent variable as the cause of outcomes can be ruled out","A true experimental design was used","Intervention fidelity was maintained","A strong counterfactual was established"],marks:"0.68"},
+{q:"When participants' behaviors are affected not by the treatment per se but by their knowledge of participating in a study, interpretation of the findings is complicated by the influence of which of the following?",a:["Treatment effect","History threat","Hawthorne effect","Selection threat"],marks:"0.68"},
+{q:"Which situation best reflects “attrition” in quantitative research?",a:["Control and intervention groups are very different in age ranges.","Subjects receive promotional materials about the benefits of the intervention.","Adolescent subjects improve in body hygiene practices over 4 years.","Control group subjects drop out of the study when their disease process does not improve."],marks:"0.68"},
+{q:"Sampling may be defined as which of the following?",a:["Selection of an accessible population for a study","Selection of a subset of a population to represent the entire population","Assignment of study participants to treatment groups","Technique for ensuring that every element in the population has an equal chance of being included in the study"],marks:"0.68"},
+{q:"A researcher used a systematic sampling plan. The sample size was 200. The sampling interval was 250. The first element drawn was 196. The second element would be:",a:["396","45","446","646"],marks:"0.68"},
+{q:"A major advantage of closed-ended questions is that they do which of the following?",a:["Are easy to construct","Are analyzed in a straightforward manner","Encourage in-depth responses","Are not subject to response biases"],marks:"0.68"},
+{q:"Questionnaires have the advantage of which of the following?",a:["Offering the possibility of anonymity","Having high response rates","Reducing the possibility of response set biases","Being suitable for all types of study participants"],marks:"0.68"},
+{q:"A 20-item Likert scale assigns 1 to 5 points to each item. What is the possible range of total scores?",a:["0 to 100","20 to 80","20 to 100","0 to 50"],marks:"0.68"},
+{q:"A person who marked “strongly agree” to all or most items on a Likert scale would best be described as which of the following?",a:["Socially desirable respondent","Biased participant","Nay-sayer","Yea-sayer"],marks:"0.68"},
+{q:"Which of the following results from a sample size that is too small?",a:["Low power to detect a difference in the outcomes of the two groups","Lack of control over extraneous variables","Limits to random sampling","A weak questionnaire survey tool"],marks:"0.68"},
+{q:"If a target population contains 10,600 elements and the researcher seeks a systematic random sample of 50, the sampling interval would be which of the following?",a:["116","600","212","53"],marks:"0.68"},
     ];
 
     while (bank.length < 40) {
@@ -2170,9 +2784,11 @@
         
         if (toggleCheckbox.checked) {
             app.removeAttribute("data-theme");
+            document.body.removeAttribute("data-theme");
             themeIcon.innerHTML = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>`;
         } else {
             app.setAttribute("data-theme", "light");
+            document.body.setAttribute("data-theme", "light");
             themeIcon.innerHTML = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>`;
         }
         displayCurrentQuestion();
